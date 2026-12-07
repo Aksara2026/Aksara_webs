@@ -345,6 +345,7 @@
       isAdminLoggedIn: sessionStorage.getItem(STORAGE_KEY_ADMIN) === 'true',
       adminActiveTab: 'identitas', // 'identitas' | 'tampilan' | 'profil' | 'divisi' | 'anggota' | 'aktivitas'
       editingAnggotaId: null,
+      pendingFoto: undefined, // undefined = tidak diubah | null = dihapus | string = foto baru
       editingAktivitasId: null,
       editingDivisiId: 'panre-ada',
       siteConfig: { ...INITIAL_SITE_CONFIG, ...(JSON.parse(localStorage.getItem(STORAGE_KEY_CONFIG)) || {}) },
@@ -355,11 +356,53 @@
     };
 
     function saveDataToBrowser() {
-      localStorage.setItem(STORAGE_KEY_ANGGOTA, JSON.stringify(state.anggotaList));
-      localStorage.setItem(STORAGE_KEY_AKTIVITAS, JSON.stringify(state.aktivitasList));
-      localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(state.siteConfig));
-      localStorage.setItem(STORAGE_KEY_PROFIL, JSON.stringify(state.profilData));
-      localStorage.setItem(STORAGE_KEY_DIVISI, JSON.stringify(state.divisiList));
+      try {
+        localStorage.setItem(STORAGE_KEY_ANGGOTA, JSON.stringify(state.anggotaList));
+        localStorage.setItem(STORAGE_KEY_AKTIVITAS, JSON.stringify(state.aktivitasList));
+        localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(state.siteConfig));
+        localStorage.setItem(STORAGE_KEY_PROFIL, JSON.stringify(state.profilData));
+        localStorage.setItem(STORAGE_KEY_DIVISI, JSON.stringify(state.divisiList));
+        return true;
+      } catch (err) {
+        showToast('Penyimpanan peramban penuh. Perubahan belum tersimpan permanen; hapus beberapa foto anggota lalu coba lagi.');
+        return false;
+      }
+    }
+
+    // --- Foto anggota ---
+    function getInitials(nama) {
+      return (nama || '?').split(' ').filter(Boolean).slice(0, 2).map(n => n[0]).join('').toUpperCase();
+    }
+
+    function memberAvatar(m, sizeCls, textCls) {
+      if (m.foto) {
+        return `<img src="${m.foto}" alt="Foto ${String(m.nama).replace(/"/g, '&quot;')}" loading="lazy" class="${sizeCls} object-cover shrink-0 bg-stone-200" />`;
+      }
+      return `<div class="${sizeCls} bg-aksara-dark text-amber-400 font-editorial font-bold ${textCls} flex items-center justify-center shrink-0">${getInitials(m.nama)}</div>`;
+    }
+
+    // Memperkecil & memotong foto menjadi persegi 400x400 (JPEG) agar hemat penyimpanan
+    function compressImageToSquare(file, size = 400, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const side = Math.min(img.width, img.height);
+          const sx = (img.width - side) / 2;
+          const sy = (img.height - side) / 2;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, size, size);
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Gagal membaca gambar')); };
+        img.src = url;
+      });
     }
 
     function applySiteAppearance() {
@@ -1028,12 +1071,9 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               ${filtered.map(m => {
                 const divInfo = state.divisiList.find(d => d.nama === m.divisi) || state.divisiList[0];
-                const initials = m.nama.split(' ').slice(0, 2).map(n => n[0]).join('').toUpperCase();
                 return `
                   <div class="bg-white rounded-2xl p-6 border border-stone-200/90 shadow-sm hover:shadow-md transition-all flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-2xl bg-aksara-dark text-amber-400 font-editorial font-bold text-lg flex items-center justify-center shrink-0">
-                      ${initials}
-                    </div>
+                    ${memberAvatar(m, 'w-16 h-16 rounded-2xl', 'text-xl')}
                     <div class="min-w-0 flex-1">
                       <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${divInfo.warnaBadge}">
                         ${m.divisi}
@@ -1056,7 +1096,7 @@
                 <table class="w-full text-left border-collapse">
                   <thead>
                     <tr class="bg-aksara-dark text-amber-400 text-xs uppercase tracking-wider">
-                      <th class="py-3.5 px-5 font-semibold">Nama Anggota</th>
+                      <th class="py-3.5 px-5 font-semibold">Anggota</th>
                       <th class="py-3.5 px-5 font-semibold">NRA</th>
                       <th class="py-3.5 px-5 font-semibold">Divisi</th>
                       <th class="py-3.5 px-5 font-semibold">Program Studi</th>
@@ -1067,7 +1107,12 @@
                   <tbody class="divide-y divide-stone-100 text-sm">
                     ${filtered.map(m => `
                       <tr class="hover:bg-aksara-paper/70">
-                        <td class="py-3.5 px-5 font-semibold text-aksara-dark">${m.nama}</td>
+                        <td class="py-3.5 px-5 font-semibold text-aksara-dark">
+                          <div class="flex items-center gap-3">
+                            ${memberAvatar(m, 'w-9 h-9 rounded-full', 'text-xs')}
+                            <span>${m.nama}</span>
+                          </div>
+                        </td>
                         <td class="py-3.5 px-5 font-mono text-xs text-aksara-orange">${m.nra || m.nim}</td>
                         <td class="py-3.5 px-5 text-xs font-semibold">${m.divisi}</td>
                         <td class="py-3.5 px-5 text-xs text-stone-600">${m.prodi}</td>
@@ -1475,6 +1520,17 @@
                 ${editM ? `<button type="button" onclick="cancelEditAnggota()" class="text-xs text-stone-500 hover:underline">Batal Edit</button>` : ''}
               </div>
               <form onsubmit="handleSaveAnggota(event)" class="space-y-3.5">
+                <div class="flex items-center gap-4 p-3 rounded-xl bg-aksara-paper border border-stone-200">
+                  <div id="foto-preview" class="shrink-0">
+                    ${editM ? memberAvatar({ ...editM, foto: state.pendingFoto === undefined ? editM.foto : state.pendingFoto }, 'w-20 h-20 rounded-2xl', 'text-2xl') : (state.pendingFoto ? memberAvatar({ nama: '', foto: state.pendingFoto }, 'w-20 h-20 rounded-2xl', 'text-2xl') : `<div class="w-20 h-20 rounded-2xl bg-stone-200 text-stone-400 flex items-center justify-center"><i data-lucide="camera" class="w-7 h-7"></i></div>`)}
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <label class="block text-xs font-semibold text-stone-700 mb-1.5">Foto Anggota</label>
+                    <input type="file" id="foto-input" accept="image/jpeg,image/png,image/webp" onchange="handleFotoSelected(this)" class="block w-full text-xs text-stone-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-aksara-dark file:text-amber-400 file:text-xs file:font-semibold hover:file:bg-aksara-orange file:cursor-pointer" />
+                    <p class="text-[11px] text-stone-500 mt-1.5">JPG, PNG, atau WebP. Otomatis dipotong persegi &amp; dikecilkan.</p>
+                    ${(editM && editM.foto && state.pendingFoto !== null) || (state.pendingFoto) ? `<button type="button" onclick="removeFotoAnggota()" class="mt-1.5 text-[11px] font-semibold text-red-600 hover:underline">Hapus foto</button>` : ''}
+                  </div>
+                </div>
                 <input type="text" name="nama" value="${editM ? editM.nama : ''}" required placeholder="Nama Lengkap" class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm" />
                 <input type="text" name="nra" value="${editM ? (editM.nra || editM.nim) : ''}" required placeholder="NRA (Contoh: AKS.XIII.001.2025)" class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm" />
                 <select name="prodi" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm">
@@ -1500,9 +1556,12 @@
               <div class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
                 ${state.anggotaList.map(m => `
                   <div class="p-3.5 rounded-xl bg-aksara-paper border border-stone-200/80 flex items-center justify-between gap-3">
-                    <div>
-                      <p class="font-semibold text-sm text-aksara-dark">${m.nama} <span class="text-xs font-mono text-stone-500">(NRA: ${m.nra || m.nim})</span></p>
-                      <p class="text-xs text-stone-600">${m.divisi} • ${m.jabatan} • ${m.prodi} • Angkatan ${m.angkatan}</p>
+                    <div class="flex items-center gap-3 min-w-0">
+                      ${memberAvatar(m, 'w-11 h-11 rounded-xl', 'text-sm')}
+                      <div class="min-w-0">
+                        <p class="font-semibold text-sm text-aksara-dark">${m.nama} <span class="text-xs font-mono text-stone-500">(NRA: ${m.nra || m.nim})</span></p>
+                        <p class="text-xs text-stone-600">${m.divisi} • ${m.jabatan} • ${m.prodi} • Angkatan ${m.angkatan}</p>
+                      </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
                       <button onclick="startEditAnggota(${m.id})" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-500 hover:text-white text-xs font-semibold transition-colors">
@@ -1667,12 +1726,51 @@
 
     function startEditAnggota(id) {
       state.editingAnggotaId = id;
+      state.pendingFoto = undefined;
       renderCurrentPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function cancelEditAnggota() {
       state.editingAnggotaId = null;
+      state.pendingFoto = undefined;
       renderCurrentPage();
+    }
+
+    async function handleFotoSelected(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
+        showToast('Format foto harus JPG, PNG, atau WebP.');
+        input.value = '';
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        showToast('Ukuran foto terlalu besar (maksimal 10 MB).');
+        input.value = '';
+        return;
+      }
+      try {
+        state.pendingFoto = await compressImageToSquare(file);
+        const editM = state.editingAnggotaId ? state.anggotaList.find(a => a.id === state.editingAnggotaId) : null;
+        const prev = document.getElementById('foto-preview');
+        if (prev) prev.innerHTML = memberAvatar({ nama: editM ? editM.nama : '', foto: state.pendingFoto }, 'w-20 h-20 rounded-2xl', 'text-2xl');
+        showToast('Foto dipilih. Klik tombol simpan untuk menerapkan.');
+      } catch (err) {
+        showToast('Foto tidak dapat dibaca. Coba file gambar lain.');
+        input.value = '';
+      }
+    }
+
+    function removeFotoAnggota() {
+      state.pendingFoto = null;
+      const fd = document.querySelector('form[onsubmit*="handleSaveAnggota"]');
+      // pertahankan isian teks yang sudah diketik saat tampilan dimuat ulang
+      const keep = {};
+      if (fd) new FormData(fd).forEach((v, k) => { if (typeof v === 'string') keep[k] = v; });
+      renderCurrentPage();
+      const form = document.querySelector('form[onsubmit*="handleSaveAnggota"]');
+      if (form) Object.keys(keep).forEach(k => { if (form.elements[k]) form.elements[k].value = keep[k]; });
     }
 
     function handleSaveAnggota(e) {
@@ -1688,13 +1786,21 @@
       };
       if (state.editingAnggotaId) {
         const idx = state.anggotaList.findIndex(a => a.id === state.editingAnggotaId);
-        if (idx !== -1) state.anggotaList[idx] = { ...state.anggotaList[idx], ...payload };
+        if (idx !== -1) {
+          const merged = { ...state.anggotaList[idx], ...payload };
+          if (typeof state.pendingFoto === 'string') merged.foto = state.pendingFoto;
+          else if (state.pendingFoto === null) delete merged.foto;
+          state.anggotaList[idx] = merged;
+        }
         state.editingAnggotaId = null;
         showToast(`Data anggota "${payload.nama}" berhasil diperbarui.`);
       } else {
-        state.anggotaList.unshift({ id: Date.now(), ...payload });
+        const baru = { id: Date.now(), ...payload };
+        if (typeof state.pendingFoto === 'string') baru.foto = state.pendingFoto;
+        state.anggotaList.unshift(baru);
         showToast(`Anggota "${payload.nama}" berhasil ditambahkan.`);
       }
+      state.pendingFoto = undefined;
       saveDataToBrowser();
       renderCurrentPage();
     }
@@ -1766,6 +1872,7 @@
       state.anggotaList = [...INITIAL_ANGGOTA];
       state.aktivitasList = [...INITIAL_AKTIVITAS];
       state.editingAnggotaId = null;
+      state.pendingFoto = undefined;
       state.editingAktivitasId = null;
       applySiteAppearance();
       renderCurrentPage();
@@ -1866,6 +1973,7 @@
 
     function switchAdminTab(tabId) {
       state.adminActiveTab = tabId;
+      state.pendingFoto = undefined;
       renderCurrentPage();
     }
 
