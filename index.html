@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AKSARA FIP UNM — Tapak Badai Ukir Sejarah di Pangkuan Zaman</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            aksara: {
+              dark: '#141312',
+              charcoal: '#1E1B18',
+              paper: '#FBF8F3',
+              cream: '#F3ECE0',
+              orange: '#EA580C',
+              gold: '#D97706',
+              green: '#15803D'
+            }
+          },
+          fontFamily: {
+            editorial: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FBF8F3;
+      color: #141312;
+    }
+    .hero-pattern {
+      background-color: #141312;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(234, 88, 12, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(21, 128, 61, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 52% 10%, rgba(217, 119, 6, 0.16) 0%, transparent 50%);
+    }
+    .page-section {
+      animation: fadeInPage 0.28s ease-out;
+    }
+    @keyframes fadeInPage {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-aksara-orange selection:text-white">
+
+  <!-- HEADER & NAVBAR UTAMA -->
+  <header class="sticky top-0 z-40 bg-aksara-paper/95 backdrop-blur-md border-b border-amber-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo Resmi AKSARA FIP UNM -->
+        <button onclick="navigateTo('beranda')" class="flex items-center gap-3 text-left group">
+          <div class="w-12 h-12 shrink-0 drop-shadow-sm transition-transform group-hover:scale-105">
+            <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Resmi AKSARA FIP UNM">
+              <defs>
+                <clipPath id="aksara-diamond-nav">
+                  <rect x="33" y="33" width="134" height="134" rx="14" transform="rotate(45 100 100)" />
+                </clipPath>
+              </defs>
+              <rect x="29" y="29" width="142" height="142" rx="17" transform="rotate(45 100 100)" fill="#FFE600" stroke="#141312" stroke-width="4" />
+              <g clip-path="url(#aksara-diamond-nav)">
+                <rect x="0" y="0" width="200" height="101" fill="#E8731A" />
+                <rect x="0" y="100" width="200" height="100" fill="#141312" />
+                <line x1="0" y1="100.5" x2="200" y2="100.5" stroke="#141312" stroke-width="2" />
+                <path d="M 55 88 C 52 60, 74 36, 108 26 C 95 48, 88 68, 86 84 Z" fill="#FFFFFF" stroke="#141312" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M 85 85 C 86 60, 98 44, 118 35 C 107 52, 102 68, 101 84 Z" fill="#141312" />
+                <path d="M 101 85 C 102 65, 111 52, 124 44 C 115 58, 111 72, 110 86 Z" fill="#FFFFFF" stroke="#141312" stroke-width="2.2" stroke-linejoin="round" />
+                <path d="M 53 91 C 68 79, 86 81, 99 90 C 112 80, 130 79, 148 91 C 132 85, 114 86, 100 96 C 85 86, 68 85, 53 91 Z" fill="#141312" />
+                <polygon points="127,89 131,93 127,97 123,93" fill="#141312" />
+                <text x="100" y="127" text-anchor="middle" fill="#FFFFFF" font-family="'Playfair Display', Georgia, serif" font-weight="800" font-size="25" letter-spacing="1.5">AKSARA</text>
+                <path d="M 46 130 Q 74 123 100 131 T 154 128" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+                <text x="100" y="153" text-anchor="middle" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.2" paint-order="stroke" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="14.5" letter-spacing="1">FIP UNM</text>
+              </g>
+              <rect x="33" y="33" width="134" height="134" rx="14" transform="rotate(45 100 100)" fill="none" stroke="#141312" stroke-width="2.5" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-editorial font-bold text-xl sm:text-2xl text-aksara-dark tracking-tight block leading-none">AKSARA</span>
+            <p class="text-[11px] font-semibold text-aksara-orange tracking-wider uppercase mt-1">Apresiasi Komunitas Seni &amp; Sastra</p>
+          </div>
+        </button>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden lg:flex items-center gap-1.5">
+          <button onclick="navigateTo('beranda')" data-page="beranda" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">Beranda</button>
+          <button onclick="navigateTo('profil')" data-page="profil" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">Profil &amp; Sejarah</button>
+          <button onclick="navigateTo('divisi')" data-page="divisi" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">Divisi Lembaga</button>
+          <button onclick="navigateTo('aktivitas')" data-page="aktivitas" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">Aktivitas &amp; Karya</button>
+          <button onclick="navigateTo('anggota')" data-page="anggota" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">Data Anggota</button>
+        </nav>
+
+        <!-- Tombol Portal Pengurus & Hamburger Mobile -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="navigateTo('admin')" class="px-4 py-2.5 rounded-xl bg-aksara-dark hover:bg-aksara-orange text-amber-400 hover:text-white text-xs sm:text-sm font-semibold transition-all shadow-sm flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span>Portal Pengurus</span>
+          </button>
+          <button onclick="toggleMobileMenu()" aria-label="Buka Menu Navigasi" class="lg:hidden p-2.5 rounded-xl bg-aksara-cream text-aksara-dark hover:bg-amber-200 transition-colors">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dropdown Mobile -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-amber-200/70 space-y-1">
+        <button onclick="navigateTo('beranda')" data-page="beranda" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold block">Beranda</button>
+        <button onclick="navigateTo('profil')" data-page="profil" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold block">Profil &amp; Sejarah</button>
+        <button onclick="navigateTo('divisi')" data-page="divisi" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold block">Divisi Lembaga (5 Pilar)</button>
+        <button onclick="navigateTo('aktivitas')" data-page="aktivitas" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold block">Aktivitas &amp; Karya</button>
+        <button onclick="navigateTo('anggota')" data-page="anggota" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold block">Data Anggota (NRA)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN DINAMIS UTAMA -->
+  <main id="app-content" class="flex-1">
+    <!-- Konten halaman dirender oleh JavaScript -->
+  </main>
+
+  <!-- FOOTER LEMBAGA -->
+  <footer id="site-footer" class="bg-aksara-dark text-stone-300 border-t-4 border-aksara-gold mt-16">
+    <!-- Konten footer dirender dinamis agar redaksinya dapat diubah dari Portal Pengurus -->
+  </footer>
+
+  <!-- MODAL BACA ARTIKEL / KARYA / LIGHTBOX -->
+  <div id="detail-modal" onclick="if(event.target === this) closeModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-aksara-paper border border-amber-300 rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl relative">
+      <button onclick="closeModal()" aria-label="Tutup Jendela" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-aksara-dark text-amber-400 hover:bg-aksara-orange hover:text-white flex items-center justify-center transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="modal-content-body"></div>
+    </div>
+  </div>
+
+  <!-- NOTIFIKASI TOAST -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-5 py-3.5 rounded-2xl bg-aksara-dark text-amber-300 border border-amber-500/40 shadow-2xl text-xs sm:text-sm font-medium">
+    <i data-lucide="sparkles" class="w-4 h-4 text-aksara-orange shrink-0"></i>
+    <span id="toast-message">Perubahan disimpan.</span>
+  </div>
+
+  <!-- JAVASCRIPT APLIKASI UTAMA -->
+  <script>
+    // =========================================================================
+    // 1. DATA AWAL SIMULASI (MOCK DATA AUTENTIK AKSARA FIP UNM)
+    // =========================================================================
+    const INITIAL_SITE_CONFIG = {
+      namaSingkat: 'AKSARA',
+      subJudulNav: 'Apresiasi Komunitas Seni & Sastra',
+      badgeHero: 'Lembaga Kesenian & Kesusastraan • FIP UNM',
+      namaLengkapHero: 'AKSARA FIP UNM',
+      subJudulHero: 'Apresiasi Komunitas Seni dan Sastra — Fakultas Ilmu Pendidikan UNM',
+      taglineBaris1: 'Tapak Badai',
+      taglineBaris2: 'Ukir Sejarah',
+      taglineBaris3: 'di Pangkuan Zaman.',
+      deskripsiHero: 'Selamat datang di ruang digital resmi AKSARA FIP UNM (Apresiasi Komunitas Seni dan Sastra Fakultas Ilmu Pendidikan Universitas Negeri Makassar). Wadah bertumbuhnya calon pendidik yang berjiwa humanis, berakar pada budaya, dan berkarya melalui lima pilar divisi seni.',
+      kutipanHero: '"Tapak Badai Ukir Sejarah di Pangkuan Zaman — menempuh badai proses kreatif untuk meninggalkan jejak abadi dalam seni, sastra, dan pendidikan."',
+      sumberKutipan: 'Tagline Resmi AKSARA',
+      lokasiKutipan: 'Makassar, UNM',
+      taglineUtama: 'Tapak Badai Ukir Sejarah di Pangkuan Zaman',
+      deskripsiFooter: 'Apresiasi Komunitas Seni dan Sastra Fakultas Ilmu Pendidikan Universitas Negeri Makassar. Wadah berhimpun, berproses kreatif, serta pelestarian seni dan sastra berbasis nilai kultural Bugis-Makassar dan pendidikan humanis.',
+      alamatSekretariat: 'Kampus FIP UNM Tidung, Jl. Tamalate I, Kota Makassar, Sulawesi Selatan',
+      copyrightText: '© 2026 AKSARA FIP UNM — Apresiasi Komunitas Seni dan Sastra. Hak Cipta Dilindungi.',
+      // Pengaturan Tampilan
+      accentPrimary: '#EA580C',
+      accentGold: '#D97706',
+      accentGreen: '#15803D',
+      bgPaper: '#FBF8F3',
+      fontScale: 'normal' // 'compact' | 'normal' | 'large'
+    };
+
+    const INITIAL_PROFIL_DATA = {
+      deskripsiHeader: 'Mengenal perjalanan panjang Apresiasi Komunitas Seni dan Sastra Fakultas Ilmu Pendidikan Universitas Negeri Makassar dalam memadukan nilai pedagogis dan estetika budaya.',
+      judulFilosofi: 'Makna & Filosofi Logo AKSARA FIP UNM',
+      isiFilosofi: 'Bingkai belah ketupat kuning cerah melambangkan keteguhan arah mata angin dalam berkesenian dan berpendidikan. Tiga layar perahu Pinisi yang terkembang di atas latar oranye UNM mencerminkan semangat bahari Sulawesi Selatan yang tangguh menerjang badai zaman. Sementara dasar hitam pekat bertuliskan AKSARA dengan garis gelombang putih dan identitas hijau FIP UNM menegaskan keteduhan intelektual, kesuburan gagasan, dan keabadian jejak karya.',
+      visi: '"Mewujudkan AKSARA FIP UNM sebagai laboratorium kesenian dan kesusastraan yang progresif, berakar pada kearifan lokal, serta melahirkan calon pendidik yang berjiwa humanis dan kreatif."',
+      misi: [
+        'Menghimpun dan membina potensi minat serta bakat seni-sastra mahasiswa lintas program studi di FIP UNM.',
+        'Menyelenggarakan ruang apresiasi, kajian sastra, dan pementasan seni secara berkala dan inklusif.',
+        'Melestarikan nilai budaya Bugis-Makassar dalam karya sastra, teater, musik, tari, dan seni rupa.'
+      ],
+      timeline: [
+        { tahun: 'Awal Berdiri', judul: 'Kelahiran Ruang Apresiasi di Kampus Tidung', deskripsi: 'AKSARA FIP UNM lahir dari kegelisahan dan semangat mahasiswa Fakultas Ilmu Pendidikan UNM yang mendambakan wadah berhimpun untuk mengasah kepekaan rasa melalui seni dan sastra.' },
+        { tahun: 'Konsolidasi Kultural', judul: 'Pengukuhan Lima Pilar Divisi Kesenian', deskripsi: 'Mengadopsi kearifan lokal Bugis-Makassar sebagai identitas lembaga melalui lima divisi utama: Panre Ada, Panre Gau, Panre Sa’ra, Pasere’, dan Pakareso.' },
+        { tahun: 'Pengabdian & Karya', judul: 'Pementasan, Antologi, dan Ruang Dialektika', deskripsi: 'Aktif melahirkan pementasan teater, pertunjukan tari tradisi-kontemporer, musikalisasi puisi, pameran seni rupa, serta penerbitan antologi karya sastra mahasiswa.' },
+        { tahun: 'Masa Kini & Depan', judul: 'Tapak Badai Ukir Sejarah di Pangkuan Zaman', deskripsi: 'Terus bertumbuh sebagai kawah candradimuka calon pendidik yang berkarakter humanis, kreatif, dan berdaya cipta tinggi di Universitas Negeri Makassar.' }
+      ]
+    };
+
+    const INITIAL_DIVISI_DATA = [
+      {
+        id: 'panre-ada',
+        nama: 'Panre Ada',
+        bidang: 'Divisi Sastra',
+        makna: 'Dalam khazanah Bugis-Makassar, "Panre Ada" bermakna ahli atau empu dalam merangkai kata. Divisi ini menjadi kawah candradimuka bagi para penulis muda FIP UNM untuk mengolah rasa lewat aksara.',
+        fokus: ['Penulisan Puisi & Prosa', 'Kajian & Kritik Sastra', 'Esai Pendidikan & Budaya', 'Penerbitan Antologi Berkala'],
+        koordinator: 'Andi Muh. Fadhil Al-Ghifari',
+        proker: ['Malam Puisi Tidung', 'Bedah Buku & Diskusi Sastra', 'Zine Sastra AKSARA'],
+        warnaBadge: 'bg-amber-100 text-amber-900 border-amber-300',
+        aksenHex: '#D97706',
+        ikon: 'feather'
+      },
+      {
+        id: 'panre-gau',
+        nama: 'Panre Gau',
+        bidang: 'Divisi Teater',
+        makna: '"Panre Gau" berarti ahli dalam laku, gerak dramatik, dan perbuatan panggung. Divisi ini mengeksplorasi seni peran, penyutradaraan, serta teater realis maupun eksperimental.',
+        fokus: ['Olah Tubuh & Olah Vokal', 'Pemeranan & Keaktoran', 'Penulisan Naskah Lakon', 'Penyutradaraan Panggung'],
+        koordinator: 'Nurul Hikmah Ramadhani',
+        proker: ['Pentas Produksi Tahunan', 'Monolog Pelataran Kampus', 'Workshop Keaktoran Dasar'],
+        warnaBadge: 'bg-orange-100 text-orange-900 border-orange-300',
+        aksenHex: '#EA580C',
+        ikon: 'drama'
+      },
+      {
+        id: 'panre-sara',
+        nama: 'Panre Sa’ra',
+        bidang: 'Divisi Musik',
+        makna: '"Panre Sa’ra" merujuk pada keahlian mengolah bunyi, irama, dan rasa musikal. Fokus pada musikalisasi puisi, perpaduan instrumen tradisional Sulawesi Selatan (kecapi, gendang, suling) dengan musik modern.',
+        fokus: ['Musikalisasi Puisi', 'Eksplorasi Musik Tradisi & Akustik', 'Aransemen & Vokal Grup', 'Ilustrasi Musik Pertunjukan'],
+        koordinator: 'Muh. Syahrul Ramadhan',
+        proker: ['Senandung Aksara (Akustik Sastra)', 'Komposisi Musik Teater', 'Klinik Aransemen Musik'],
+        warnaBadge: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+        aksenHex: '#15803D',
+        ikon: 'music'
+      },
+      {
+        id: 'pasere',
+        nama: 'Pasere’',
+        bidang: 'Divisi Tari',
+        makna: '"Pasere’" merupakan sebutan luhur bagi penari dalam tradisi Makassar. Divisi ini merawat kelestarian tari klasik Sulawesi Selatan (Pakarena, Padduppa, Gandrang Bulo) sekaligus menciptakan koreografi kontemporer.',
+        fokus: ['Tari Tradisional Bugis-Makassar', 'Koreografi Tari Kreasi Baru', 'Eksplorasi Gerak Kontemporer', 'Tata Rias & Busana Tari'],
+        koordinator: 'St. Aisyah Humairah',
+        proker: ['Pagelaran Tari Nusantara', 'Pelatihan Tari Tradisi Mahasiswa', 'Kolaborasi Sendratari'],
+        warnaBadge: 'bg-yellow-100 text-yellow-900 border-yellow-400',
+        aksenHex: '#B45309',
+        ikon: 'sparkles'
+      },
+      {
+        id: 'pakareso',
+        nama: 'Pakareso',
+        bidang: 'Divisi Artistik',
+        makna: '"Pakareso" berarti pekerja kreatif yang tekun mewujudkan gagasan menjadi bentuk nyata. Bertanggung jawab atas tata panggung, seni rupa, fotografi, desain grafis, dan pengarsipan visual lembaga.',
+        fokus: ['Sketsa, Lukis & Seni Instalasi', 'Tata Artistik Panggung & Pencahayaan', 'Desain Poster & Publikasi Visual', 'Fotografi & Videografi Dokumentasi'],
+        koordinator: 'Ahmad Fauzan Mappanyompa',
+        proker: ['Pameran Rupa & Sketsa FIP', 'Produksi Set Panggung Utama', 'Arsip Digital Dokumentasi'],
+        warnaBadge: 'bg-stone-800 text-amber-300 border-stone-600',
+        aksenHex: '#141312',
+        ikon: 'palette'
+      }
+    ];
+
+    const INITIAL_ANGGOTA = [
+      { id: 1, nama: 'Andi Muh. Fadhil Al-Ghifari', nra: 'AKS.XII.001.2022', prodi: 'Pendidikan Guru Sekolah Dasar (PGSD)', angkatan: '2022', divisi: 'Panre Ada', jabatan: 'Koordinator Divisi' },
+      { id: 2, nama: 'Nurul Hikmah Ramadhani', nra: 'AKS.XII.004.2022', prodi: 'Bimbingan dan Konseling (BK)', angkatan: '2022', divisi: 'Panre Gau', jabatan: 'Koordinator Divisi' },
+      { id: 3, nama: 'Muh. Syahrul Ramadhan', nra: 'AKS.XII.007.2022', prodi: 'Teknologi Pendidikan (TP)', angkatan: '2022', divisi: 'Panre Sa’ra', jabatan: 'Koordinator Divisi' },
+      { id: 4, nama: 'St. Aisyah Humairah', nra: 'AKS.XIII.012.2023', prodi: 'PG-PAUD', angkatan: '2023', divisi: 'Pasere’', jabatan: 'Koordinator Divisi' },
+      { id: 5, nama: 'Ahmad Fauzan Mappanyompa', nra: 'AKS.XII.015.2022', prodi: 'Administrasi Pendidikan (AP)', angkatan: '2022', divisi: 'Pakareso', jabatan: 'Koordinator Divisi' },
+      { id: 6, nama: 'Rizky Amalia Putri', nra: 'AKS.XIII.019.2023', prodi: 'Pendidikan Luar Biasa (PLB)', angkatan: '2023', divisi: 'Panre Ada', jabatan: 'Sekretaris Bidang' },
+      { id: 7, nama: 'Muh. Akmaluddin', nra: 'AKS.XIV.003.2024', prodi: 'Pendidikan Guru Sekolah Dasar (PGSD)', angkatan: '2024', divisi: 'Panre Gau', jabatan: 'Anggota Aktif' },
+      { id: 8, nama: 'Nabila Khairunnisa', nra: 'AKS.XIV.008.2024', prodi: 'Bimbingan dan Konseling (BK)', angkatan: '2024', divisi: 'Pasere’', jabatan: 'Anggota Aktif' },
+      { id: 9, nama: 'Fadliansyah Putra', nra: 'AKS.XIV.011.2024', prodi: 'Teknologi Pendidikan (TP)', angkatan: '2024', divisi: 'Pakareso', jabatan: 'Anggota Aktif' },
+      { id: 10, nama: 'Sitti Rahmawati', nra: 'AKS.XV.002.2025', prodi: 'Pendidikan Luar Sekolah (PLS)', angkatan: '2025', divisi: 'Panre Sa’ra', jabatan: 'Anggota Muda' }
+    ];
+
+    const INITIAL_AKTIVITAS = [
+      {
+        id: 101,
+        judul: 'Malam Puisi & Dialektika Sastra Pelataran Tidung',
+        kategori: 'Berita Kegiatan',
+        tanggal: '28 November 2026',
+        penulis: 'Divisi Panre Ada',
+        ringkasan: 'Pembacaan puisi berantai, musikalisasi sastra, dan diskusi bedah antologi karya mahasiswa lintas program studi FIP UNM.',
+        isi: 'Kampus FIP UNM Tidung kembali bergema oleh lantunan sajak dan petikan kecapi dalam gelaran Malam Puisi & Dialektika Sastra yang diinisiasi oleh Divisi Panre Ada bersama Panre Sa’ra.\n\nKegiatan ini menghadirkan puluhan penulis muda FIP UNM untuk membacakan karya orisinal mereka sekaligus membedah relasi antara kesusastraan dan kepekaan pedagogis calon pendidik di Sulawesi Selatan.',
+        warnaTema: 'from-amber-800 via-orange-800 to-stone-900',
+        ikonVisual: 'feather'
+      },
+      {
+        id: 102,
+        judul: 'Sajak: Perahu Pinisi di Pelataran Tidung',
+        kategori: 'Antologi Karya Sastra',
+        tanggal: '20 November 2026',
+        penulis: 'Andi Muh. Fadhil (Panre Ada)',
+        ringkasan: 'Untaian puisi tentang layar yang terkembang menembus badai proses kreatif dan pengabdian ilmu pendidikan.',
+        isi: 'Di pelataran Tidung angin berembus pelan,\nmembawa kabar dari layar yang tak pernah surut,\nkita merakit kata dari riak dan gelombang,\nmengukir sejarah di pangkuan zaman yang terus berputar.\n\nBukan sekadar tinta di atas kertas krem,\nmelainkan napas yang menjaga nurani tetap menyala,\ndi ruang kelas, di panggung teater, dan di setiap langkah pengabdian.',
+        warnaTema: 'from-stone-900 via-amber-900 to-emerald-950',
+        ikonVisual: 'book-open'
+      },
+      {
+        id: 103,
+        judul: 'Pentas Produksi Teater & Kolaborasi Musik Tradisi',
+        kategori: 'Agenda Mendatang',
+        tanggal: '18 Desember 2026',
+        penulis: 'Divisi Panre Gau & Panre Sa’ra',
+        ringkasan: 'Pementasan naskah lakon bernuansa kearifan lokal Bugis-Makassar dengan tata artistik garapan Pakareso.',
+        isi: 'Divisi Panre Gau (Teater) bersama Panre Sa’ra (Musik) dan Pakareso (Artistik) tengah merampungkan latihan intensif menjelang Pentas Produksi Akhir Tahun AKSARA FIP UNM.\n\nPertunjukan ini terbuka untuk seluruh civitas academica Universitas Negeri Makassar dan pegiat komunitas seni Kota Makassar.',
+        warnaTema: 'from-orange-900 via-stone-900 to-amber-950',
+        ikonVisual: 'drama'
+      },
+      {
+        id: 104,
+        judul: 'Arsip Visual: Latihan Gabungan Lima Pilar Divisi',
+        kategori: 'Dokumentasi Galeri',
+        tanggal: '10 November 2026',
+        penulis: 'Divisi Pakareso',
+        ringkasan: 'Rekam jejak proses olah tubuh, olah vokal, koreografi tari Pakarena kreasi, dan sketsa panggung.',
+        isi: 'Dokumentasi latihan gabungan seluruh anggota baru dan pengurus AKSARA FIP UNM. Setiap divisi saling berkolaborasi menyiapkan pertunjukan terpadu yang memadukan sastra, gerak tari, teater, musik, dan seni rupa.',
+        warnaTema: 'from-emerald-900 via-stone-900 to-amber-900',
+        ikonVisual: 'camera'
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE APLIKASI (TERSIMPAN DI LOCALSTORAGE BROWSER)
+    // =========================================================================
+    const STORAGE_KEY_ANGGOTA = 'aksara_fip_unm_anggota_v2_nra';
+    const STORAGE_KEY_AKTIVITAS = 'aksara_fip_unm_aktivitas_v1';
+    const STORAGE_KEY_CONFIG = 'aksara_fip_unm_site_config_v1';
+    const STORAGE_KEY_PROFIL = 'aksara_fip_unm_profil_v1';
+    const STORAGE_KEY_DIVISI = 'aksara_fip_unm_divisi_v1';
+    const STORAGE_KEY_ADMIN = 'aksara_fip_unm_admin_logged';
+    const STORAGE_KEY_PASSWORD = 'aksara_fip_unm_admin_password_v1';
+    const DEFAULT_ADMIN_PASSWORD = 'aksara2026';
+
+    let state = {
+      currentPage: 'beranda',
+      selectedDivisiId: 'panre-ada',
+      aktivitasFilter: 'Semua',
+      anggotaSearch: '',
+      anggotaFilterDivisi: 'Semua',
+      anggotaFilterProdi: 'Semua',
+      anggotaFilterAngkatan: 'Semua',
+      anggotaViewMode: 'grid', // 'grid' | 'table'
+      isAdminLoggedIn: sessionStorage.getItem(STORAGE_KEY_ADMIN) === 'true',
+      adminActiveTab: 'identitas', // 'identitas' | 'tampilan' | 'profil' | 'divisi' | 'anggota' | 'aktivitas'
+      editingAnggotaId: null,
+      editingAktivitasId: null,
+      editingDivisiId: 'panre-ada',
+      siteConfig: { ...INITIAL_SITE_CONFIG, ...(JSON.parse(localStorage.getItem(STORAGE_KEY_CONFIG)) || {}) },
+      profilData: { ...INITIAL_PROFIL_DATA, ...(JSON.parse(localStorage.getItem(STORAGE_KEY_PROFIL)) || {}) },
+      divisiList: JSON.parse(localStorage.getItem(STORAGE_KEY_DIVISI)) || JSON.parse(JSON.stringify(INITIAL_DIVISI_DATA)),
+      anggotaList: JSON.parse(localStorage.getItem(STORAGE_KEY_ANGGOTA)) || INITIAL_ANGGOTA,
+      aktivitasList: JSON.parse(localStorage.getItem(STORAGE_KEY_AKTIVITAS)) || INITIAL_AKTIVITAS
+    };
+
+    function saveDataToBrowser() {
+      localStorage.setItem(STORAGE_KEY_ANGGOTA, JSON.stringify(state.anggotaList));
+      localStorage.setItem(STORAGE_KEY_AKTIVITAS, JSON.stringify(state.aktivitasList));
+      localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(state.siteConfig));
+      localStorage.setItem(STORAGE_KEY_PROFIL, JSON.stringify(state.profilData));
+      localStorage.setItem(STORAGE_KEY_DIVISI, JSON.stringify(state.divisiList));
+    }
+
+    function applySiteAppearance() {
+      const cfg = state.siteConfig;
+      document.body.style.backgroundColor = cfg.bgPaper || '#FBF8F3';
+      const scaleMap = { compact: '14.5px', normal: '16px', large: '17.5px' };
+      document.documentElement.style.fontSize = scaleMap[cfg.fontScale] || '16px';
+
+      // Perbarui judul Navbar & Footer secara langsung
+      const navTitle = document.querySelector('header .font-editorial');
+      const navSub = document.querySelector('header p');
+      if (navTitle) navTitle.textContent = cfg.namaSingkat;
+      if (navSub) navSub.textContent = cfg.subJudulNav;
+
+      renderFooter();
+    }
+
+    function renderFooter() {
+      const footerEl = document.getElementById('site-footer');
+      if (!footerEl) return;
+      const cfg = state.siteConfig;
+      footerEl.innerHTML = `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="lg:col-span-2 space-y-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 shrink-0 drop-shadow-md">
+                  <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Resmi AKSARA FIP UNM">
+                    <defs>
+                      <clipPath id="aksara-diamond-footer">
+                        <rect x="33" y="33" width="134" height="134" rx="14" transform="rotate(45 100 100)" />
+                      </clipPath>
+                    </defs>
+                    <rect x="29" y="29" width="142" height="142" rx="17" transform="rotate(45 100 100)" fill="#FFE600" stroke="#141312" stroke-width="4" />
+                    <g clip-path="url(#aksara-diamond-footer)">
+                      <rect x="0" y="0" width="200" height="101" fill="#E8731A" />
+                      <rect x="0" y="100" width="200" height="100" fill="#141312" />
+                      <line x1="0" y1="100.5" x2="200" y2="100.5" stroke="#141312" stroke-width="2" />
+                      <path d="M 55 88 C 52 60, 74 36, 108 26 C 95 48, 88 68, 86 84 Z" fill="#FFFFFF" stroke="#141312" stroke-width="2.5" stroke-linejoin="round" />
+                      <path d="M 85 85 C 86 60, 98 44, 118 35 C 107 52, 102 68, 101 84 Z" fill="#141312" />
+                      <path d="M 101 85 C 102 65, 111 52, 124 44 C 115 58, 111 72, 110 86 Z" fill="#FFFFFF" stroke="#141312" stroke-width="2.2" stroke-linejoin="round" />
+                      <path d="M 53 91 C 68 79, 86 81, 99 90 C 112 80, 130 79, 148 91 C 132 85, 114 86, 100 96 C 85 86, 68 85, 53 91 Z" fill="#141312" />
+                      <polygon points="127,89 131,93 127,97 123,93" fill="#141312" />
+                      <text x="100" y="127" text-anchor="middle" fill="#FFFFFF" font-family="'Playfair Display', Georgia, serif" font-weight="800" font-size="25" letter-spacing="1.5">AKSARA</text>
+                      <path d="M 46 130 Q 74 123 100 131 T 154 128" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+                      <text x="100" y="153" text-anchor="middle" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.2" paint-order="stroke" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="14.5" letter-spacing="1">FIP UNM</text>
+                    </g>
+                    <rect x="33" y="33" width="134" height="134" rx="14" transform="rotate(45 100 100)" fill="none" stroke="#141312" stroke-width="2.5" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="font-editorial font-bold text-2xl text-white block leading-none">${cfg.namaLengkapHero}</span>
+                  <span class="text-[11px] text-amber-400/90 italic font-editorial mt-1 block">"${cfg.taglineUtama}"</span>
+                </div>
+              </div>
+              <p class="text-sm text-stone-400 leading-relaxed max-w-md">${cfg.deskripsiFooter}</p>
+              <div class="flex items-center gap-2 text-xs text-amber-400/90 font-medium">
+                <span class="w-2 h-2 rounded-full" style="background-color: ${cfg.accentGreen}"></span>
+                <span>${cfg.alamatSekretariat}</span>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-editorial font-semibold text-white text-base mb-4 border-b border-stone-800 pb-2">Lima Pilar Divisi</h4>
+              <ul class="space-y-2 text-sm text-stone-400">
+                ${state.divisiList.map(d => `
+                  <li><button onclick="openDivisiDetail('${d.id}')" class="hover:text-amber-400 transition-colors">• ${d.nama} (${d.bidang})</button></li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-editorial font-semibold text-white text-base mb-4 border-b border-stone-800 pb-2">Navigasi Cepat</h4>
+              <ul class="space-y-2 text-sm text-stone-400">
+                <li><button onclick="navigateTo('profil')" class="hover:text-white transition-colors">Sejarah &amp; Visi Misi</button></li>
+                <li><button onclick="navigateTo('aktivitas')" class="hover:text-white transition-colors">Agenda &amp; Berita Terbaru</button></li>
+                <li><button onclick="navigateTo('anggota')" class="hover:text-white transition-colors">Direktori Anggota Aktif</button></li>
+                <li><button onclick="navigateTo('admin')" class="hover:text-amber-400 transition-colors">Portal Pengurus Harian</button></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-10 pt-6 border-t border-stone-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+            <p>${cfg.copyrightText}</p>
+            <p class="italic font-editorial text-amber-400/90">"${cfg.taglineUtama}"</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 3. NAVIGASI & ROUTING HALAMAN
+    // =========================================================================
+    function navigateTo(page) {
+      state.currentPage = page;
+      updateNavbarActiveState();
+      renderCurrentPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+      }
+    }
+
+    function toggleMobileMenu() {
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenu) {
+        mobileMenu.classList.toggle('hidden');
+      }
+    }
+
+    function updateNavbarActiveState() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const target = btn.getAttribute('data-page');
+        if (target === state.currentPage) {
+          btn.classList.add('bg-aksara-dark', 'text-amber-400');
+          btn.classList.remove('text-stone-700', 'hover:bg-amber-100/70');
+        } else {
+          btn.classList.remove('bg-aksara-dark', 'text-amber-400');
+          btn.classList.add('text-stone-700', 'hover:bg-amber-100/70');
+        }
+      });
+    }
+
+    function openDivisiDetail(divisiId) {
+      state.selectedDivisiId = divisiId;
+      navigateTo('divisi');
+    }
+
+    function selectDivisiTab(divisiId) {
+      state.selectedDivisiId = divisiId;
+      renderCurrentPage();
+    }
+
+    function renderCurrentPage() {
+      const container = document.getElementById('app-content');
+      if (!container) return;
+
+      switch (state.currentPage) {
+        case 'beranda':
+          container.innerHTML = renderBeranda();
+          break;
+        case 'profil':
+          container.innerHTML = renderProfil();
+          break;
+        case 'divisi':
+          container.innerHTML = renderDivisi();
+          break;
+        case 'aktivitas':
+          container.innerHTML = renderAktivitas();
+          break;
+        case 'anggota':
+          container.innerHTML = renderAnggota();
+          break;
+        case 'admin':
+          container.innerHTML = renderAdmin();
+          break;
+        default:
+          container.innerHTML = renderBeranda();
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 4. VIEW 1: BERANDA (LANDING PAGE)
+    // =========================================================================
+    function renderBeranda() {
+      const cfg = state.siteConfig;
+      const totalAnggota = state.anggotaList.length;
+      const totalAktivitas = state.aktivitasList.length;
+      const terbaru = state.aktivitasList.slice(0, 3);
+
+      return `
+        <div class="page-section">
+          <!-- HERO SECTION -->
+          <section class="hero-pattern text-aksara-paper relative overflow-hidden border-b-4" style="border-color: ${cfg.accentGold}">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+              <div class="max-w-3xl">
+                <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
+                  ${cfg.taglineBaris1} <br/>
+                  <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-aksara-orange to-emerald-400">
+                    ${cfg.taglineBaris2}
+                  </span> <br/>
+                  ${cfg.taglineBaris3}
+                </h1>
+
+                <p class="mt-6 text-base sm:text-lg text-stone-300 leading-relaxed max-w-2xl">
+                  ${cfg.deskripsiHero}
+                </p>
+
+                <div class="mt-9 flex flex-wrap items-center gap-4">
+                  <button onclick="navigateTo('aktivitas')" style="background: linear-gradient(to right, ${cfg.accentPrimary}, ${cfg.accentGold})" class="px-6 py-3.5 rounded-xl text-white font-semibold text-sm sm:text-base shadow-lg shadow-orange-950/50 hover:brightness-110 transition-all flex items-center gap-2.5">
+                    <i data-lucide="feather" class="w-5 h-5"></i>
+                    Jelajahi Aktivitas &amp; Karya
+                  </button>
+                  <button onclick="navigateTo('profil')" class="px-6 py-3.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 text-amber-200 border border-amber-500/30 font-semibold text-sm sm:text-base transition-all flex items-center gap-2.5">
+                    <i data-lucide="book-open" class="w-5 h-5 text-amber-400"></i>
+                    Tentang Kami
+                  </button>
+                </div>
+              </div>
+
+              <!-- Ornamen Kutipan Sastra di Kanan (Desktop) -->
+              <div class="hidden xl:block absolute right-8 bottom-12 w-80 p-6 rounded-2xl bg-aksara-charcoal/90 border border-amber-500/25 backdrop-blur-md shadow-2xl">
+                <i data-lucide="quote" class="w-8 h-8 mb-2" style="color: ${cfg.accentPrimary}"></i>
+                <p class="font-editorial italic text-stone-200 text-sm leading-relaxed">
+                  ${cfg.kutipanHero}
+                </p>
+                <div class="mt-4 pt-3 border-t border-stone-700/80 flex items-center justify-between text-xs text-amber-400">
+                  <span>${cfg.sumberKutipan}</span>
+                  <span>${cfg.lokasiKutipan}</span>
+                </div>
+              </div>
+            </div>
+          </section>
+<!-- ... existing code ... -->
+          <!-- SOROTAN 5 DIVISI RESMI -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest" style="color: ${cfg.accentPrimary}">Struktur Kekaryaan</span>
+                <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-aksara-dark mt-1">Lima Divisi Resmi AKSARA</h2>
+              </div>
+              <p class="text-sm text-stone-600 max-w-md">
+                Mengusung penamaan berbasis kearifan lokal Bugis-Makassar sebagai identitas pengabdian seni dan sastra.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+              ${state.divisiList.map(div => {
+                const count = state.anggotaList.filter(a => a.divisi === div.nama).length;
+                return `
+                  <button onclick="openDivisiDetail('${div.id}')" class="text-left group bg-white hover:bg-aksara-dark rounded-2xl p-6 border border-stone-200/90 hover:border-amber-500/50 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                      <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5 transition-transform group-hover:scale-110" style="background-color: ${div.aksenHex}18; color: ${div.aksenHex}">
+                        <i data-lucide="${div.ikon}" class="w-6 h-6"></i>
+                      </div>
+                      <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${div.warnaBadge} mb-2">
+                        ${div.bidang}
+                      </span>
+                      <h3 class="font-editorial text-xl font-bold text-aksara-dark group-hover:text-amber-400 transition-colors">
+                        ${div.nama}
+                      </h3>
+                      <p class="mt-2.5 text-xs text-stone-600 group-hover:text-stone-300 line-clamp-3 leading-relaxed">
+                        ${div.makna}
+                      </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-stone-100 group-hover:border-stone-800 flex items-center justify-between text-xs font-semibold">
+                      <span class="text-stone-500 group-hover:text-stone-400">${count} Anggota</span>
+                      <span class="group-hover:text-amber-400 flex items-center gap-1" style="color: ${cfg.accentPrimary}">
+                        Detail <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                      </span>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- STATISTIK SINGKAT & SOROTAN AKTIVITAS TERKINI -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
+              <div class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm">
+                <p class="text-xs font-semibold uppercase tracking-wider text-stone-500">Total Anggota Aktif</p>
+                <p class="font-editorial text-3xl sm:text-4xl font-bold text-aksara-dark mt-2">${totalAnggota}</p>
+                <p class="text-xs text-aksara-green mt-1 font-medium">Lintas Prodi FIP UNM</p>
+              </div>
+              <div class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm">
+                <p class="text-xs font-semibold uppercase tracking-wider text-stone-500">Pilar Divisi Seni</p>
+                <p class="font-editorial text-3xl sm:text-4xl font-bold text-aksara-dark mt-2">${state.divisiList.length}</p>
+                <p class="text-xs text-aksara-orange mt-1 font-medium">Kearifan Bugis-Makassar</p>
+              </div>
+              <div class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm">
+                <p class="text-xs font-semibold uppercase tracking-wider text-stone-500">Arsip Berita &amp; Karya</p>
+                <p class="font-editorial text-3xl sm:text-4xl font-bold text-aksara-dark mt-2">${totalAktivitas}</p>
+                <p class="text-xs text-amber-700 mt-1 font-medium">Terpublikasi Digital</p>
+              </div>
+              <div class="bg-aksara-dark text-white rounded-2xl p-6 border border-amber-500/30 shadow-sm flex flex-col justify-between">
+                <p class="text-xs font-semibold uppercase tracking-wider text-amber-400">Direktori NRA</p>
+                <button onclick="navigateTo('anggota')" class="mt-3 text-left text-sm font-semibold text-white hover:text-amber-300 flex items-center justify-between">
+                  <span>Lihat Data Anggota</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest" style="color: ${cfg.accentPrimary}">Jejak Langkah Terkini</span>
+                <h2 class="font-editorial text-3xl font-bold text-aksara-dark mt-1">Berita &amp; Karya Pilihan</h2>
+              </div>
+              <button onclick="navigateTo('aktivitas')" class="text-sm font-semibold text-aksara-dark hover:text-aksara-orange flex items-center gap-1.5">
+                Semua Publikasi <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              ${terbaru.map(item => renderAktivitasCard(item)).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. VIEW 2: PROFIL & SEJARAH LEMBAGA
+    // =========================================================================
+    function renderProfil() {
+      const cfg = state.siteConfig;
+      const prof = state.profilData;
+
+      return `
+        <div class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <!-- Header Halaman -->
+          <div class="bg-aksara-dark text-white rounded-3xl p-8 sm:p-12 border-b-4 mb-12 relative overflow-hidden" style="border-color: ${cfg.accentPrimary}">
+            <div class="max-w-3xl relative z-10">
+              <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Jati Diri Lembaga • "${cfg.taglineUtama}"</span>
+              <h1 class="font-editorial text-3xl sm:text-5xl font-bold mt-2">Profil &amp; Sejarah ${cfg.namaLengkapHero}</h1>
+              <p class="mt-4 text-stone-300 text-sm sm:text-base leading-relaxed">
+                ${prof.deskripsiHeader}
+              </p>
+            </div>
+          </div>
+
+          <!-- Filosofi Logo Resmi AKSARA FIP UNM -->
+          <div class="bg-white rounded-3xl p-8 sm:p-10 border border-amber-200/90 shadow-sm mb-12 flex flex-col lg:flex-row items-center gap-8">
+            <div class="w-40 h-40 sm:w-48 sm:h-48 shrink-0 drop-shadow-xl">
+              <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Filosofi Logo Resmi AKSARA FIP UNM">
+                <defs>
+                  <clipPath id="aksara-diamond-profil">
+                    <rect x="33" y="33" width="134" height="134" rx="14" transform="rotate(45 100 100)" />
+                  </clipPath>
+                </defs>
+                <rect x="29" y="29" width="142" height="142" rx="17" transform="rotate(45 100 100)" fill="#FFE600" stroke="#141312" stroke-width="4" />
+                <g clip-path="url(#aksara-diamond-profil)">
+                  <rect x="0" y="0" width="200" height="101" fill="#E8731A" />
+                  <rect x="0" y="100" width="200" height="100" fill="#141312" />
+                  <line x1="0" y1="100.5" x2="200" y2="100.5" stroke="#141312" stroke-width="2" />
+                  <path d="M 55 88 C 52 60, 74 36, 108 26 C 95 48, 88 68, 86 84 Z" fill="#FFFFFF" stroke="#141312" stroke-width="2.5" stroke-linejoin="round" />
+                  <path d="M 85 85 C 86 60, 98 44, 118 35 C 107 52, 102 68, 101 84 Z" fill="#141312" />
+                  <path d="M 101 85 C 102 65, 111 52, 124 44 C 115 58, 111 72, 110 86 Z" fill="#FFFFFF" stroke="#141312" stroke-width="2.2" stroke-linejoin="round" />
+                  <path d="M 53 91 C 68 79, 86 81, 99 90 C 112 80, 130 79, 148 91 C 132 85, 114 86, 100 96 C 85 86, 68 85, 53 91 Z" fill="#141312" />
+                  <polygon points="127,89 131,93 127,97 123,93" fill="#141312" />
+                  <text x="100" y="127" text-anchor="middle" fill="#FFFFFF" font-family="'Playfair Display', Georgia, serif" font-weight="800" font-size="25" letter-spacing="1.5">AKSARA</text>
+                  <path d="M 46 130 Q 74 123 100 131 T 154 128" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+                  <text x="100" y="153" text-anchor="middle" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.2" paint-order="stroke" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="14.5" letter-spacing="1">FIP UNM</text>
+                </g>
+                <rect x="33" y="33" width="134" height="134" rx="14" transform="rotate(45 100 100)" fill="none" stroke="#141312" stroke-width="2.5" />
+              </svg>
+            </div>
+            <div class="space-y-3">
+              <span class="text-xs font-bold uppercase tracking-widest" style="color: ${cfg.accentPrimary}">Lambang Kebanggaan Lembaga</span>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-aksara-dark">${prof.judulFilosofi}</h2>
+              <p class="text-sm text-stone-600 leading-relaxed whitespace-pre-line">
+                ${prof.isiFilosofi}
+              </p>
+            </div>
+          </div>
+
+          <!-- Visi & Misi -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-14">
+            <div class="bg-white rounded-3xl p-8 border border-amber-200 shadow-sm">
+              <div class="w-12 h-12 rounded-2xl bg-amber-100 text-aksara-gold flex items-center justify-center mb-5">
+                <i data-lucide="compass" class="w-6 h-6"></i>
+              </div>
+              <h2 class="font-editorial text-2xl font-bold text-aksara-dark mb-3">Visi Lembaga</h2>
+              <p class="text-stone-700 leading-relaxed text-sm sm:text-base italic font-editorial bg-aksara-cream/70 p-5 rounded-2xl border-l-4" style="border-color: ${cfg.accentGold}">
+                ${prof.visi}
+              </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 border border-emerald-200 shadow-sm">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-aksara-green flex items-center justify-center mb-5">
+                <i data-lucide="target" class="w-6 h-6"></i>
+              </div>
+              <h2 class="font-editorial text-2xl font-bold text-aksara-dark mb-3">Misi Utama</h2>
+              <ul class="space-y-2.5 text-sm text-stone-700">
+                ${prof.misi.map(mItem => `
+                  <li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full mt-2 shrink-0" style="background-color: ${cfg.accentGreen}"></span><span>${mItem}</span></li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Linimasa Perjalanan -->
+          <div class="bg-white rounded-3xl p-8 sm:p-10 border border-stone-200 shadow-sm">
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-aksara-dark mb-8">Jejak Langkah &amp; Sejarah Perkembangan</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${prof.timeline.map((item, idx) => `
+                <div class="p-6 rounded-2xl bg-aksara-paper border border-amber-200/80 relative">
+                  <span class="inline-block px-3 py-1 rounded-full bg-aksara-dark text-amber-400 text-xs font-bold mb-3">0${idx + 1} • ${item.tahun}</span>
+                  <h3 class="font-editorial text-lg font-bold text-aksara-dark mb-2">${item.judul}</h3>
+                  <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${item.deskripsi}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. VIEW 3: DIVISI LEMBAGA (5 PILAR KEARIFAN LOKAL)
+    // =========================================================================
+    function renderDivisi() {
+      const activeDiv = state.divisiList.find(d => d.id === state.selectedDivisiId) || state.divisiList[0];
+      const anggotaDivisi = state.anggotaList.filter(a => a.divisi === activeDiv.nama);
+
+      return `
+        <div class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="mb-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-aksara-orange">Bidang Garapan Kesenian</span>
+            <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-aksara-dark mt-1">Lima Divisi Resmi AKSARA FIP UNM</h1>
+            <p class="text-sm text-stone-600 mt-1">Pilih tab divisi di bawah untuk meninjau filosofi nama, fokus garapan, program kerja, dan daftar anggotanya.</p>
+          </div>
+
+          <!-- Tab Navigasi 5 Divisi -->
+          <div class="flex flex-wrap gap-2.5 mb-8">
+            ${state.divisiList.map(div => {
+              const isSelected = div.id === activeDiv.id;
+              return `
+                <button onclick="selectDivisiTab('${div.id}')" class="px-5 py-3 rounded-2xl text-sm font-semibold transition-all flex items-center gap-2.5 border ${isSelected ? 'bg-aksara-dark text-amber-400 border-aksara-dark shadow-md' : 'bg-white text-stone-700 border-stone-200 hover:border-aksara-orange'}">
+                  <i data-lucide="${div.ikon}" class="w-4 h-4"></i>
+                  <span>${div.nama}</span>
+                  <span class="text-[11px] opacity-75 hidden sm:inline">(${div.bidang})</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Detail Divisi Terpilih -->
+          <div class="bg-white rounded-3xl p-8 sm:p-10 border border-stone-200 shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-stone-100">
+              <div class="space-y-2">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${activeDiv.warnaBadge}">
+                  ${activeDiv.bidang}
+                </span>
+                <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-aksara-dark">${activeDiv.nama}</h2>
+                <p class="text-sm text-stone-600 max-w-3xl leading-relaxed">${activeDiv.makna}</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-aksara-paper border border-amber-200/80 shrink-0">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Koordinator Divisi</p>
+                <p class="font-editorial text-lg font-bold text-aksara-dark mt-0.5">${activeDiv.koordinator}</p>
+                <p class="text-xs text-aksara-green font-semibold mt-1">${anggotaDivisi.length} Anggota Terdaftar</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 py-8 border-b border-stone-100">
+              <div>
+                <h3 class="font-editorial text-xl font-bold text-aksara-dark mb-4 flex items-center gap-2">
+                  <i data-lucide="compass" class="w-5 h-5 text-aksara-orange"></i> Fokus Garapan
+                </h3>
+                <ul class="space-y-2.5 text-sm text-stone-700">
+                  ${activeDiv.fokus.map(f => `
+                    <li class="flex items-center gap-2.5 p-3 rounded-xl bg-aksara-paper border border-stone-200/70">
+                      <span class="w-2 h-2 rounded-full bg-aksara-orange"></span>
+                      <span>${f}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+
+              <div>
+                <h3 class="font-editorial text-xl font-bold text-aksara-dark mb-4 flex items-center gap-2">
+                  <i data-lucide="calendar-check" class="w-5 h-5 text-aksara-green"></i> Program Kerja Unggulan
+                </h3>
+                <ul class="space-y-2.5 text-sm text-stone-700">
+                  ${activeDiv.proker.map(p => `
+                    <li class="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/70">
+                      <span class="w-2 h-2 rounded-full bg-aksara-green"></span>
+                      <span class="font-medium">${p}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Anggota pada Divisi Ini -->
+            <div class="pt-8">
+              <h3 class="font-editorial text-xl font-bold text-aksara-dark mb-4">Anggota Divisi ${activeDiv.nama}</h3>
+              ${anggotaDivisi.length === 0 ? `
+                <p class="text-sm text-stone-500 italic">Belum ada anggota terdaftar pada divisi ini.</p>
+              ` : `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  ${anggotaDivisi.map(m => `
+                    <div class="p-4 rounded-2xl bg-aksara-paper border border-stone-200/80">
+                      <p class="font-semibold text-sm text-aksara-dark">${m.nama}</p>
+                      <p class="text-xs font-mono text-aksara-orange mt-0.5">NRA: ${m.nra || m.nim}</p>
+                      <p class="text-xs text-stone-600 mt-1">${m.jabatan} • ${m.prodi} (${m.angkatan})</p>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. VIEW 4: AKTIVITAS, BERITA & KARYA SASTRA
+    // =========================================================================
+    function setAktivitasFilter(kategori) {
+      state.aktivitasFilter = kategori;
+      renderCurrentPage();
+    }
+
+    function renderAktivitasCard(item) {
+      return `
+        <article class="bg-white rounded-2xl overflow-hidden border border-stone-200/90 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group">
+          <div>
+            <div class="h-36 bg-gradient-to-br ${item.warnaTema || 'from-amber-800 via-orange-800 to-stone-900'} p-6 flex flex-col justify-between text-white relative overflow-hidden">
+              <span class="inline-block self-start px-3 py-1 rounded-full bg-black/35 backdrop-blur-sm text-[11px] font-semibold tracking-wider uppercase text-amber-300 border border-amber-400/30">
+                ${item.kategori}
+              </span>
+              <div class="flex items-center justify-between text-xs text-stone-200">
+                <span>${item.tanggal}</span>
+                <i data-lucide="${item.ikonVisual || 'feather'}" class="w-5 h-5 text-amber-400 opacity-80"></i>
+              </div>
+            </div>
+            <div class="p-6">
+              <p class="text-xs font-semibold text-aksara-orange mb-1">${item.penulis}</p>
+              <h3 class="font-editorial text-xl font-bold text-aksara-dark group-hover:text-aksara-orange transition-colors leading-snug">
+                ${item.judul}
+              </h3>
+              <p class="text-xs sm:text-sm text-stone-600 mt-2.5 line-clamp-3 leading-relaxed">
+                ${item.ringkasan}
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2">
+            <button onclick="openAktivitasModal(${item.id})" class="w-full py-2.5 rounded-xl bg-aksara-paper hover:bg-aksara-dark text-aksara-dark hover:text-amber-400 border border-stone-200 text-xs font-semibold transition-colors flex items-center justify-center gap-2">
+              <span>Baca Selengkapnya</span>
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAktivitas() {
+      const kategoriList = ['Semua', 'Berita Kegiatan', 'Antologi Karya Sastra', 'Agenda Mendatang', 'Dokumentasi Galeri'];
+      const filtered = state.aktivitasFilter === 'Semua'
+        ? state.aktivitasList
+        : state.aktivitasList.filter(a => a.kategori === state.aktivitasFilter);
+
+      return `
+        <div class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="mb-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-aksara-orange">Publikasi &amp; Apresiasi</span>
+            <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-aksara-dark mt-1">Aktivitas, Berita &amp; Ruang Karya</h1>
+            <p class="text-sm text-stone-600 mt-1">Arsip liputan kegiatan lembaga, agenda pementasan, dokumentasi, serta antologi puisi dan prosa anggota.</p>
+          </div>
+
+          <!-- Filter Kategori -->
+          <div class="flex flex-wrap gap-2 mb-8">
+            ${kategoriList.map(kat => `
+              <button onclick="setAktivitasFilter('${kat}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${state.aktivitasFilter === kat ? 'bg-aksara-dark text-amber-400 border-aksara-dark shadow-sm' : 'bg-white text-stone-700 border-stone-200 hover:border-aksara-orange'}">
+                ${kat}
+              </button>
+            `).join('')}
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="bg-white rounded-3xl p-12 text-center border border-stone-200">
+              <p class="font-editorial text-xl font-bold text-aksara-dark">Belum ada publikasi pada kategori ini</p>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${filtered.map(item => renderAktivitasCard(item)).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. VIEW 5: DATA ANGGOTA (DIREKTORI NRA INTERAKTIF)
+    // =========================================================================
+    function updateAnggotaSearch(val) {
+      state.anggotaSearch = val;
+      renderCurrentPage();
+      const input = document.getElementById('anggota-search-input');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function updateAnggotaFilter(key, val) {
+      state[key] = val;
+      renderCurrentPage();
+    }
+
+    function setAnggotaViewMode(mode) {
+      state.anggotaViewMode = mode;
+      renderCurrentPage();
+    }
+
+    function renderAnggota() {
+      const prodiList = [...new Set(state.anggotaList.map(a => a.prodi))];
+      const angkatanList = [...new Set(state.anggotaList.map(a => a.angkatan))].sort((a, b) => b.localeCompare(a));
+
+      const q = state.anggotaSearch.toLowerCase().trim();
+      const filtered = state.anggotaList.filter(m => {
+        const nraVal = (m.nra || m.nim || '').toLowerCase();
+        const matchSearch = !q || m.nama.toLowerCase().includes(q) || nraVal.includes(q) || m.prodi.toLowerCase().includes(q);
+        const matchDivisi = state.anggotaFilterDivisi === 'Semua' || m.divisi === state.anggotaFilterDivisi;
+        const matchProdi = state.anggotaFilterProdi === 'Semua' || m.prodi === state.anggotaFilterProdi;
+        const matchAngkatan = state.anggotaFilterAngkatan === 'Semua' || m.angkatan === state.anggotaFilterAngkatan;
+        return matchSearch && matchDivisi && matchProdi && matchAngkatan;
+      });
+
+      return `
+        <div class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-aksara-orange">Basis Data Keanggotaan</span>
+              <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-aksara-dark mt-1">Direktori Anggota AKSARA FIP UNM</h1>
+              <p class="text-sm text-stone-600 mt-1">Pencarian anggota aktif berdasarkan Nama, Nomor Registrasi Anggota (NRA), Divisi, Program Studi, dan Angkatan.</p>
+            </div>
+            <div class="flex items-center gap-2 bg-white p-1.5 rounded-xl border border-stone-200 self-start">
+              <button onclick="setAnggotaViewMode('grid')" class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 ${state.anggotaViewMode === 'grid' ? 'bg-aksara-dark text-amber-400' : 'text-stone-600'}">
+                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Kartu
+              </button>
+              <button onclick="setAnggotaViewMode('table')" class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 ${state.anggotaViewMode === 'table' ? 'bg-aksara-dark text-amber-400' : 'text-stone-600'}">
+                <i data-lucide="list" class="w-3.5 h-3.5"></i> Tabel
+              </button>
+            </div>
+          </div>
+
+          <!-- Bar Pencarian & Filter -->
+          <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="anggota-search-input" type="text" value="${state.anggotaSearch}" oninput="updateAnggotaSearch(this.value)" placeholder="Cari Nama atau NRA..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm focus:outline-none focus:border-aksara-orange" />
+            </div>
+
+            <select onchange="updateAnggotaFilter('anggotaFilterDivisi', this.value)" class="px-4 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm focus:outline-none focus:border-aksara-orange">
+              <option value="Semua" ${state.anggotaFilterDivisi === 'Semua' ? 'selected' : ''}>Semua Divisi (5 Bidang)</option>
+              ${state.divisiList.map(d => `<option value="${d.nama}" ${state.anggotaFilterDivisi === d.nama ? 'selected' : ''}>${d.nama} (${d.bidang})</option>`).join('')}
+            </select>
+
+            <select onchange="updateAnggotaFilter('anggotaFilterProdi', this.value)" class="px-4 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm focus:outline-none focus:border-aksara-orange">
+              <option value="Semua" ${state.anggotaFilterProdi === 'Semua' ? 'selected' : ''}>Semua Program Studi</option>
+              ${prodiList.map(p => `<option value="${p}" ${state.anggotaFilterProdi === p ? 'selected' : ''}>${p}</option>`).join('')}
+            </select>
+
+            <select onchange="updateAnggotaFilter('anggotaFilterAngkatan', this.value)" class="px-4 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm focus:outline-none focus:border-aksara-orange">
+              <option value="Semua" ${state.anggotaFilterAngkatan === 'Semua' ? 'selected' : ''}>Semua Angkatan</option>
+              ${angkatanList.map(a => `<option value="${a}" ${state.anggotaFilterAngkatan === a ? 'selected' : ''}>Angkatan ${a}</option>`).join('')}
+            </select>
+          </div>
+
+          <p class="text-xs text-stone-500 mb-4 font-medium">Menampilkan <strong class="text-aksara-dark">${filtered.length}</strong> dari ${state.anggotaList.length} anggota terdaftar</p>
+
+          ${filtered.length === 0 ? `
+            <div class="bg-white rounded-3xl p-12 text-center border border-stone-200">
+              <p class="font-editorial text-xl font-bold text-aksara-dark">Data anggota tidak ditemukan</p>
+              <p class="text-xs text-stone-500 mt-1">Silakan ubah kata kunci pencarian atau filter divisi/angkatan.</p>
+            </div>
+          ` : state.anggotaViewMode === 'grid' ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${filtered.map(m => {
+                const divInfo = state.divisiList.find(d => d.nama === m.divisi) || state.divisiList[0];
+                const initials = m.nama.split(' ').slice(0, 2).map(n => n[0]).join('').toUpperCase();
+                return `
+                  <div class="bg-white rounded-2xl p-6 border border-stone-200/90 shadow-sm hover:shadow-md transition-all flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-aksara-dark text-amber-400 font-editorial font-bold text-lg flex items-center justify-center shrink-0">
+                      ${initials}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${divInfo.warnaBadge}">
+                        ${m.divisi}
+                      </span>
+                      <h3 class="font-editorial font-bold text-lg text-aksara-dark mt-1.5 truncate">${m.nama}</h3>
+                      <p class="text-xs font-mono text-aksara-orange font-semibold mt-0.5">NRA: ${m.nra || m.nim}</p>
+                      <p class="text-xs text-stone-600 mt-1.5">${m.prodi}</p>
+                      <div class="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-500">
+                        <span>${m.jabatan}</span>
+                        <span class="font-semibold text-aksara-dark">Angkatan ${m.angkatan}</span>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-aksara-dark text-amber-400 text-xs uppercase tracking-wider">
+                      <th class="py-3.5 px-5 font-semibold">Nama Anggota</th>
+                      <th class="py-3.5 px-5 font-semibold">NRA</th>
+                      <th class="py-3.5 px-5 font-semibold">Divisi</th>
+                      <th class="py-3.5 px-5 font-semibold">Program Studi</th>
+                      <th class="py-3.5 px-5 font-semibold">Angkatan</th>
+                      <th class="py-3.5 px-5 font-semibold">Jabatan</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-stone-100 text-sm">
+                    ${filtered.map(m => `
+                      <tr class="hover:bg-aksara-paper/70">
+                        <td class="py-3.5 px-5 font-semibold text-aksara-dark">${m.nama}</td>
+                        <td class="py-3.5 px-5 font-mono text-xs text-aksara-orange">${m.nra || m.nim}</td>
+                        <td class="py-3.5 px-5 text-xs font-semibold">${m.divisi}</td>
+                        <td class="py-3.5 px-5 text-xs text-stone-600">${m.prodi}</td>
+                        <td class="py-3.5 px-5 text-xs">${m.angkatan}</td>
+                        <td class="py-3.5 px-5 text-xs text-stone-600">${m.jabatan}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. VIEW 6: PORTAL PENGURUS (DASHBOARD ADMIN LIVE - KENDALI PENUH)
+    // =========================================================================
+    function renderAdmin() {
+      if (!state.isAdminLoggedIn) {
+        return `
+          <div class="page-section max-w-md mx-auto px-4 py-16">
+            <div class="bg-white rounded-3xl p-8 border border-amber-200 shadow-xl">
+              <div class="w-14 h-14 rounded-2xl bg-aksara-dark text-amber-400 flex items-center justify-center mx-auto mb-5">
+                <i data-lucide="lock" class="w-7 h-7"></i>
+              </div>
+              <h1 class="font-editorial text-2xl font-bold text-center text-aksara-dark">Portal Pengurus AKSARA</h1>
+              <p class="text-xs text-stone-500 text-center mt-1 mb-6">Masuk untuk menyunting seluruh redaksi web, tampilan visual, profil lembaga, 5 divisi, data anggota, serta berita/karya.</p>
+
+              <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Kata Sandi Pengurus</label>
+                  <input type="password" id="admin-password-input" placeholder="Masukkan kata sandi" required class="w-full px-4 py-3 rounded-xl bg-aksara-paper border border-stone-300 text-sm focus:outline-none focus:border-aksara-orange" />
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-aksara-dark text-amber-400 font-semibold text-sm hover:bg-aksara-orange hover:text-white transition-colors">
+                  Masuk ke Dashboard Kendali Penuh
+                </button>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      const tabs = [
+        { id: 'identitas', label: 'Identitas & Redaksi', icon: 'type' },
+        { id: 'tampilan', label: 'Tampilan & Warna', icon: 'palette' },
+        { id: 'profil', label: 'Profil & Sejarah', icon: 'book-open' },
+        { id: 'divisi', label: '5 Divisi Lembaga', icon: 'layers' },
+        { id: 'anggota', label: `Data Anggota (${state.anggotaList.length})`, icon: 'users' },
+        { id: 'aktivitas', label: `Berita & Karya (${state.aktivitasList.length})`, icon: 'feather' },
+        { id: 'keamanan', label: 'Keamanan & Kata Sandi', icon: 'key-round' }
+      ];
+
+      return `
+        <div class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 bg-aksara-dark text-white p-6 rounded-3xl border-b-4 border-aksara-gold">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Mode Pengurus Aktif • Kendali Penuh CMS</span>
+              <h1 class="font-editorial text-2xl sm:text-3xl font-bold mt-1">Dashboard Editor Website AKSARA FIP UNM</h1>
+              <p class="text-xs text-stone-300 mt-1">Setiap perubahan redaksi, warna tampilan, profil, divisi, maupun anggota langsung diterapkan ke seluruh halaman website.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="resetDemoData()" class="px-4 py-2 rounded-xl bg-stone-800 text-stone-300 hover:text-white text-xs font-semibold border border-stone-700">
+                Reset Semua ke Awal
+              </button>
+              <button onclick="handleAdminLogout()" class="px-4 py-2 rounded-xl bg-red-600/90 hover:bg-red-600 text-white text-xs font-semibold">
+                Keluar
+              </button>
+            </div>
+          </div>
+
+          <!-- Navigasi Tab Editor Lengkap -->
+          <div class="flex flex-wrap gap-2 mb-8">
+            ${tabs.map(t => `
+              <button onclick="switchAdminTab('${t.id}')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border flex items-center gap-2 transition-all ${state.adminActiveTab === t.id ? 'bg-aksara-dark text-amber-400 border-aksara-dark shadow-md' : 'bg-white text-stone-700 border-stone-200 hover:border-aksara-orange'}">
+                <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+                <span>${t.label}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          ${renderAdminTabContent()}
+        </div>
+      `;
+    }
+
+    function renderAdminTabContent() {
+      const cfg = state.siteConfig;
+      const prof = state.profilData;
+
+      // TAB: KEAMANAN & KATA SANDI
+      if (state.adminActiveTab === 'keamanan') {
+        const inputCls = 'w-full px-4 py-3 rounded-xl bg-aksara-paper border border-stone-300 text-sm focus:outline-none focus:border-aksara-orange';
+        return `
+          <form onsubmit="handleChangePassword(event)" autocomplete="off" class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm max-w-xl space-y-5">
+            <div class="border-b border-stone-100 pb-4">
+              <h2 class="font-editorial text-2xl font-bold text-aksara-dark">Ganti Kata Sandi Portal Pengurus</h2>
+              <p class="text-xs text-stone-500 mt-1">Masukkan kata sandi saat ini, lalu tentukan kata sandi baru yang akan dipakai untuk masuk ke portal ini.</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Kata Sandi Saat Ini</label>
+              <input type="password" id="pw-current" required autocomplete="current-password" class="${inputCls}" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Kata Sandi Baru <span class="font-normal text-stone-500">(minimal 8 karakter)</span></label>
+              <input type="password" id="pw-new" required minlength="8" autocomplete="new-password" class="${inputCls}" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Ulangi Kata Sandi Baru</label>
+              <input type="password" id="pw-confirm" required minlength="8" autocomplete="new-password" class="${inputCls}" />
+            </div>
+
+            <label class="flex items-center gap-2 text-xs text-stone-600 cursor-pointer select-none">
+              <input type="checkbox" onchange="togglePasswordVisibility(this.checked)" class="rounded border-stone-300" />
+              Tampilkan kata sandi
+            </label>
+
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-aksara-orange text-white text-xs sm:text-sm font-semibold hover:brightness-110 shadow">
+              Simpan Kata Sandi Baru
+            </button>
+
+            <p class="text-xs text-stone-500 leading-relaxed border-t border-stone-100 pt-4">
+              Kata sandi disimpan di peramban (browser) perangkat ini, sama seperti data redaksi lainnya, sehingga perubahan hanya berlaku di perangkat dan peramban yang sama. Menu "Reset Semua ke Awal" tidak mengubah kata sandi.
+            </p>
+          </form>
+        `;
+      }
+
+      // TAB 1: IDENTITAS & REDAKSI UTAMA (BERANDA, NAVBAR, FOOTER)
+      if (state.adminActiveTab === 'identitas') {
+        return `
+          <form onsubmit="handleSaveSiteConfig(event)" class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-4">
+              <div>
+                <h2 class="font-editorial text-2xl font-bold text-aksara-dark">Sunting Redaksi Beranda, Header &amp; Footer</h2>
+                <p class="text-xs text-stone-500">Perbaiki teks sambutan, tagline, kutipan sastra, dan keterangan sekretariat.</p>
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-aksara-orange text-white text-xs sm:text-sm font-semibold hover:brightness-110 shadow">
+                Simpan Perubahan Redaksi
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Nama Singkat (Header)</label>
+                <input type="text" name="namaSingkat" value="${cfg.namaSingkat}" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Sub-Judul Header</label>
+                <input type="text" name="subJudulNav" value="${cfg.subJudulNav}" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Badge Kecil di Atas Hero</label>
+                <input type="text" name="badgeHero" value="${cfg.badgeHero}" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Nama Lembaga (Hero &amp; Footer)</label>
+                <input type="text" name="namaLengkapHero" value="${cfg.namaLengkapHero}" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Kepanjangan Lembaga (Sub-Judul Hero)</label>
+                <input type="text" name="subJudulHero" value="${cfg.subJudulHero}" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm" />
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-aksara-paper border border-amber-200/80 space-y-4">
+              <h3 class="font-editorial font-bold text-lg text-aksara-dark">Tagline Utama Lembaga</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Baris 1 (Putih)</label>
+                  <input type="text" name="taglineBaris1" value="${cfg.taglineBaris1}" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Baris 2 (Sorotan Warna)</label>
+                  <input type="text" name="taglineBaris2" value="${cfg.taglineBaris2}" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Baris 3 (Putih)</label>
+                  <input type="text" name="taglineBaris3" value="${cfg.taglineBaris3}" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Tagline Utuh (Untuk Footer &amp; Tajuk)</label>
+                <input type="text" name="taglineUtama" value="${cfg.taglineUtama}" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Paragraf Pengantar Beranda (Hero)</label>
+                <textarea name="deskripsiHero" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm">${cfg.deskripsiHero}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Kotak Kutipan Sastra (Kanan Hero)</label>
+                <textarea name="kutipanHero" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm">${cfg.kutipanHero}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Deskripsi Lembaga di Footer</label>
+                <textarea name="deskripsiFooter" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm">${cfg.deskripsiFooter}</textarea>
+              </div>
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Alamat Sekretariat</label>
+                  <input type="text" name="alamatSekretariat" value="${cfg.alamatSekretariat}" required class="w-full px-3.5 py-2 rounded-xl bg-aksara-paper border border-stone-200 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Teks Hak Cipta (Footer Bawah)</label>
+                  <input type="text" name="copyrightText" value="${cfg.copyrightText}" required class="w-full px-3.5 py-2 rounded-xl bg-aksara-paper border border-stone-200 text-sm" />
+                </div>
+              </div>
+            </div>
+          </form>
+        `;
+      }
+
+      // TAB 2: TAMPILAN & WARNA VISUAL
+      if (state.adminActiveTab === 'tampilan') {
+        return `
+          <form onsubmit="handleSaveAppearance(event)" class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6 max-w-3xl">
+            <div class="border-b border-stone-100 pb-4">
+              <h2 class="font-editorial text-2xl font-bold text-aksara-dark">Pengaturan Tampilan &amp; Palet Warna</h2>
+              <p class="text-xs text-stone-500">Sesuaikan nuansa warna aksen, latar kertas, serta ukuran keterbacaan huruf website.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="p-4 rounded-2xl bg-aksara-paper border border-stone-200 flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-semibold text-aksara-dark">Warna Aksen Utama (Oranye)</p>
+                  <p class="text-xs text-stone-500">Tombol aksi, sorotan, dan garis aksen</p>
+                </div>
+                <input type="color" name="accentPrimary" value="${cfg.accentPrimary}" class="w-12 h-10 rounded-lg cursor-pointer border-0" />
+              </div>
+
+              <div class="p-4 rounded-2xl bg-aksara-paper border border-stone-200 flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-semibold text-aksara-dark">Warna Emas Klasik</p>
+                  <p class="text-xs text-stone-500">Garis batas Hero, Footer, &amp; bingkai</p>
+                </div>
+                <input type="color" name="accentGold" value="${cfg.accentGold}" class="w-12 h-10 rounded-lg cursor-pointer border-0" />
+              </div>
+
+              <div class="p-4 rounded-2xl bg-aksara-paper border border-stone-200 flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-semibold text-aksara-dark">Warna Hijau Kultural</p>
+                  <p class="text-xs text-stone-500">Indikator status, misi, &amp; identitas UNM</p>
+                </div>
+                <input type="color" name="accentGreen" value="${cfg.accentGreen}" class="w-12 h-10 rounded-lg cursor-pointer border-0" />
+              </div>
+
+              <div class="p-4 rounded-2xl bg-aksara-paper border border-stone-200 flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-semibold text-aksara-dark">Latar Kertas Halaman</p>
+                  <p class="text-xs text-stone-500">Nuansa krem hangat dasar halaman</p>
+                </div>
+                <input type="color" name="bgPaper" value="${cfg.bgPaper}" class="w-12 h-10 rounded-lg cursor-pointer border-0" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-2">Skala Ukuran Huruf Website</label>
+              <select name="fontScale" class="w-full sm:w-72 px-4 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm">
+                <option value="compact" ${cfg.fontScale === 'compact' ? 'selected' : ''}>Ringkas (Compact)</option>
+                <option value="normal" ${cfg.fontScale === 'normal' ? 'selected' : ''}>Standar (Direkomendasikan)</option>
+                <option value="large" ${cfg.fontScale === 'large' ? 'selected' : ''}>Besar (Nyaman Baca)</option>
+              </select>
+            </div>
+
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button type="submit" class="px-6 py-3 rounded-xl bg-aksara-dark text-amber-400 text-sm font-semibold hover:bg-aksara-orange hover:text-white transition-colors">
+                Terapkan Tampilan Sekarang
+              </button>
+              <button type="button" onclick="applyPresetTheme('klasik')" class="px-4 py-3 rounded-xl bg-amber-100 text-amber-900 text-xs font-semibold">
+                Preset: Hangat Klasik (Default)
+              </button>
+              <button type="button" onclick="applyPresetTheme('zamrud')" class="px-4 py-3 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-semibold">
+                Preset: Zamrud Sastra
+              </button>
+            </div>
+          </form>
+        `;
+      }
+
+      // TAB 3: PROFIL, FILOSOFI LOGO, VISI MISI & SEJARAH
+      if (state.adminActiveTab === 'profil') {
+        return `
+          <form onsubmit="handleSaveProfil(event)" class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-4">
+              <div>
+                <h2 class="font-editorial text-2xl font-bold text-aksara-dark">Sunting Halaman Profil &amp; Sejarah</h2>
+                <p class="text-xs text-stone-500">Perbarui narasi filosofi logo, visi, misi, dan linimasa sejarah AKSARA FIP UNM.</p>
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-aksara-orange text-white text-xs sm:text-sm font-semibold hover:brightness-110 shadow">
+                Simpan Profil &amp; Sejarah
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Pengantar Tajuk Profil</label>
+                <textarea name="deskripsiHeader" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm">${prof.deskripsiHeader}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Visi Lembaga</label>
+                <textarea name="visi" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm">${prof.visi}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Judul Filosofi Logo</label>
+                <input type="text" name="judulFilosofi" value="${prof.judulFilosofi}" required class="w-full px-3.5 py-2 rounded-xl bg-aksara-paper border border-stone-200 text-sm mb-3" />
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Uraian Filosofi Logo</label>
+                <textarea name="isiFilosofi" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm">${prof.isiFilosofi}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Poin-Poin Misi (Satu misi per baris)</label>
+                <textarea name="misiLines" rows="6" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm">${prof.misi.join('\n')}</textarea>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-stone-100">
+              <h3 class="font-editorial text-lg font-bold text-aksara-dark mb-4">Linimasa Sejarah (4 Tahap)</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${prof.timeline.map((t, i) => `
+                  <div class="p-4 rounded-2xl bg-aksara-paper border border-amber-200/80 space-y-2.5">
+                    <div class="grid grid-cols-2 gap-2">
+                      <input type="text" name="tl_tahun_${i}" value="${t.tahun}" required placeholder="Periode" class="px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs font-semibold" />
+                      <input type="text" name="tl_judul_${i}" value="${t.judul}" required placeholder="Judul Tahap" class="px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs font-semibold" />
+                    </div>
+                    <textarea name="tl_desc_${i}" rows="2" required class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs">${t.deskripsi}</textarea>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </form>
+        `;
+      }
+
+      // TAB 4: KELOLA 5 DIVISI RESMI
+      if (state.adminActiveTab === 'divisi') {
+        const divToEdit = state.divisiList.find(d => d.id === state.editingDivisiId) || state.divisiList[0];
+        return `
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
+            <div>
+              <h2 class="font-editorial text-2xl font-bold text-aksara-dark">Sunting Data 5 Divisi Lembaga</h2>
+              <p class="text-xs text-stone-500">Pilih salah satu divisi di bawah untuk memperbarui nama, koordinator, makna filosofis, fokus garapan, dan program kerjanya.</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              ${state.divisiList.map(d => `
+                <button type="button" onclick="selectAdminDivisi('${d.id}')" class="px-4 py-2 rounded-xl text-xs font-semibold border ${d.id === divToEdit.id ? 'bg-aksara-dark text-amber-400 border-aksara-dark' : 'bg-aksara-paper text-stone-700 border-stone-200'}">
+                  ${d.nama} (${d.bidang})
+                </button>
+              `).join('')}
+            </div>
+
+            <form onsubmit="handleSaveDivisi(event)" class="space-y-4 pt-2 border-t border-stone-100">
+              <input type="hidden" name="id" value="${divToEdit.id}" />
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Nama Kearifan Lokal Divisi</label>
+                  <input type="text" name="nama" value="${divToEdit.nama}" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Bidang Kesenian</label>
+                  <input type="text" name="bidang" value="${divToEdit.bidang}" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Koordinator Divisi</label>
+                  <input type="text" name="koordinator" value="${divToEdit.koordinator}" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Makna &amp; Deskripsi Filosofis Divisi</label>
+                <textarea name="makna" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm">${divToEdit.makna}</textarea>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Fokus Garapan (Satu poin per baris)</label>
+                  <textarea name="fokusLines" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm">${divToEdit.fokus.join('\n')}</textarea>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Program Kerja Unggulan (Satu proker per baris)</label>
+                  <textarea name="prokerLines" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm">${divToEdit.proker.join('\n')}</textarea>
+                </div>
+              </div>
+
+              <button type="submit" class="px-6 py-3 rounded-xl bg-aksara-orange text-white text-sm font-semibold hover:brightness-110">
+                Simpan Perubahan Divisi ${divToEdit.nama}
+              </button>
+            </form>
+          </div>
+        `;
+      }
+
+      // TAB 5: KELOLA DATA ANGGOTA (TAMBAH + EDIT + HAPUS)
+      if (state.adminActiveTab === 'anggota') {
+        const editM = state.editingAnggotaId ? state.anggotaList.find(a => a.id === state.editingAnggotaId) : null;
+        return `
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm h-fit">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="font-editorial text-xl font-bold text-aksara-dark">${editM ? 'Edit Data Anggota' : 'Tambah Anggota Baru'}</h2>
+                ${editM ? `<button type="button" onclick="cancelEditAnggota()" class="text-xs text-stone-500 hover:underline">Batal Edit</button>` : ''}
+              </div>
+              <form onsubmit="handleSaveAnggota(event)" class="space-y-3.5">
+                <input type="text" name="nama" value="${editM ? editM.nama : ''}" required placeholder="Nama Lengkap" class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm" />
+                <input type="text" name="nra" value="${editM ? (editM.nra || editM.nim) : ''}" required placeholder="NRA (Contoh: AKS.XIII.001.2025)" class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm" />
+                <select name="prodi" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm">
+                  ${['Pendidikan Guru Sekolah Dasar (PGSD)', 'Bimbingan dan Konseling (BK)', 'Teknologi Pendidikan (TP)', 'Administrasi Pendidikan (AP)', 'Pendidikan Luar Biasa (PLB)', 'Pendidikan Luar Sekolah (PLS)', 'PG-PAUD'].map(p => `
+                    <option value="${p}" ${editM && editM.prodi === p ? 'selected' : ''}>${p}</option>
+                  `).join('')}
+                </select>
+                <select name="divisi" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm">
+                  ${state.divisiList.map(d => `<option value="${d.nama}" ${editM && editM.divisi === d.nama ? 'selected' : ''}>${d.nama} (${d.bidang})</option>`).join('')}
+                </select>
+                <div class="grid grid-cols-2 gap-3">
+                  <input type="text" name="angkatan" required value="${editM ? editM.angkatan : '2025'}" placeholder="Angkatan" class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm" />
+                  <input type="text" name="jabatan" required value="${editM ? editM.jabatan : 'Anggota Aktif'}" placeholder="Jabatan" class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm" />
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-aksara-orange text-white font-semibold text-sm hover:brightness-110 transition-all">
+                  ${editM ? 'Simpan Perubahan Anggota' : '+ Simpan Anggota'}
+                </button>
+              </form>
+            </div>
+
+            <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+              <h2 class="font-editorial text-xl font-bold text-aksara-dark mb-4">Daftar Anggota Terdaftar (${state.anggotaList.length})</h2>
+              <div class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
+                ${state.anggotaList.map(m => `
+                  <div class="p-3.5 rounded-xl bg-aksara-paper border border-stone-200/80 flex items-center justify-between gap-3">
+                    <div>
+                      <p class="font-semibold text-sm text-aksara-dark">${m.nama} <span class="text-xs font-mono text-stone-500">(NRA: ${m.nra || m.nim})</span></p>
+                      <p class="text-xs text-stone-600">${m.divisi} • ${m.jabatan} • ${m.prodi} • Angkatan ${m.angkatan}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button onclick="startEditAnggota(${m.id})" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-500 hover:text-white text-xs font-semibold transition-colors">
+                        Edit
+                      </button>
+                      <button onclick="deleteAnggota(${m.id})" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 hover:bg-red-600 hover:text-white text-xs font-semibold transition-colors">
+                        Hapus
+                      </button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // TAB 6: KELOLA BERITA & KARYA (TAMBAH + EDIT + HAPUS)
+      const editA = state.editingAktivitasId ? state.aktivitasList.find(a => a.id === state.editingAktivitasId) : null;
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm h-fit">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-editorial text-xl font-bold text-aksara-dark">${editA ? 'Edit Publikasi' : 'Terbitkan Berita / Karya'}</h2>
+              ${editA ? `<button type="button" onclick="cancelEditAktivitas()" class="text-xs text-stone-500 hover:underline">Batal Edit</button>` : ''}
+            </div>
+            <form onsubmit="handleSaveAktivitas(event)" class="space-y-3.5">
+              <input type="text" name="judul" value="${editA ? editA.judul : ''}" required placeholder="Judul Berita atau Puisi" class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm" />
+              <select name="kategori" required class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm">
+                ${['Berita Kegiatan', 'Antologi Karya Sastra', 'Agenda Mendatang', 'Dokumentasi Galeri'].map(k => `
+                  <option value="${k}" ${editA && editA.kategori === k ? 'selected' : ''}>${k}</option>
+                `).join('')}
+              </select>
+              <input type="text" name="penulis" value="${editA ? editA.penulis : ''}" required placeholder="Penulis / Divisi Pelaksana" class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm" />
+              <textarea name="ringkasan" required rows="2" placeholder="Ringkasan singkat..." class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm">${editA ? editA.ringkasan : ''}</textarea>
+              <textarea name="isi" required rows="5" placeholder="Isi lengkap berita atau bait puisi..." class="w-full px-3.5 py-2.5 rounded-xl bg-aksara-paper border border-stone-200 text-sm">${editA ? editA.isi : ''}</textarea>
+              <button type="submit" class="w-full py-3 rounded-xl bg-aksara-green text-white font-semibold text-sm hover:brightness-110 transition-all">
+                ${editA ? 'Simpan Perubahan Publikasi' : 'Terbitkan Sekarang'}
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+            <h2 class="font-editorial text-xl font-bold text-aksara-dark mb-4">Daftar Publikasi Aktif (${state.aktivitasList.length})</h2>
+            <div class="space-y-3 max-h-[540px] overflow-y-auto pr-1">
+              ${state.aktivitasList.map(item => `
+                <div class="p-4 rounded-xl bg-aksara-paper border border-stone-200/80 flex items-start justify-between gap-3">
+                  <div>
+                    <span class="text-[11px] font-bold text-aksara-orange uppercase">${item.kategori} • ${item.tanggal}</span>
+                    <h3 class="font-editorial font-bold text-base text-aksara-dark mt-0.5">${item.judul}</h3>
+                    <p class="text-xs text-stone-600 mt-1">${item.penulis}</p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="startEditAktivitas(${item.id})" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-500 hover:text-white text-xs font-semibold transition-colors">
+                      Edit
+                    </button>
+                    <button onclick="deleteAktivitas(${item.id})" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 hover:bg-red-600 hover:text-white text-xs font-semibold transition-colors">
+                      Hapus
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleSaveSiteConfig(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      for (const [key, val] of fd.entries()) {
+        state.siteConfig[key] = val;
+      }
+      saveDataToBrowser();
+      applySiteAppearance();
+      renderCurrentPage();
+      showToast('Redaksi utama Beranda, Header, dan Footer berhasil diperbarui.');
+    }
+
+    function handleSaveAppearance(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.siteConfig.accentPrimary = fd.get('accentPrimary');
+      state.siteConfig.accentGold = fd.get('accentGold');
+      state.siteConfig.accentGreen = fd.get('accentGreen');
+      state.siteConfig.bgPaper = fd.get('bgPaper');
+      state.siteConfig.fontScale = fd.get('fontScale');
+      saveDataToBrowser();
+      applySiteAppearance();
+      renderCurrentPage();
+      showToast('Tampilan dan palet warna website telah diterapkan.');
+    }
+
+    function applyPresetTheme(preset) {
+      if (preset === 'zamrud') {
+        state.siteConfig.accentPrimary = '#15803D';
+        state.siteConfig.accentGold = '#D97706';
+        state.siteConfig.accentGreen = '#0F766E';
+        state.siteConfig.bgPaper = '#F4F7F4';
+      } else {
+        state.siteConfig.accentPrimary = '#EA580C';
+        state.siteConfig.accentGold = '#D97706';
+        state.siteConfig.accentGreen = '#15803D';
+        state.siteConfig.bgPaper = '#FBF8F3';
+      }
+      saveDataToBrowser();
+      applySiteAppearance();
+      renderCurrentPage();
+      showToast(`Tema preset "${preset}" berhasil diterapkan.`);
+    }
+
+    function handleSaveProfil(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.profilData.deskripsiHeader = fd.get('deskripsiHeader');
+      state.profilData.visi = fd.get('visi');
+      state.profilData.judulFilosofi = fd.get('judulFilosofi');
+      state.profilData.isiFilosofi = fd.get('isiFilosofi');
+      state.profilData.misi = fd.get('misiLines').split('\n').map(s => s.trim()).filter(Boolean);
+      state.profilData.timeline = state.profilData.timeline.map((t, i) => ({
+        tahun: fd.get(`tl_tahun_${i}`),
+        judul: fd.get(`tl_judul_${i}`),
+        deskripsi: fd.get(`tl_desc_${i}`)
+      }));
+      saveDataToBrowser();
+      renderCurrentPage();
+      showToast('Halaman Profil, Filosofi Logo, Visi-Misi & Sejarah diperbarui.');
+    }
+
+    function selectAdminDivisi(id) {
+      state.editingDivisiId = id;
+      renderCurrentPage();
+    }
+
+    function handleSaveDivisi(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const id = fd.get('id');
+      const idx = state.divisiList.findIndex(d => d.id === id);
+      if (idx !== -1) {
+        const oldName = state.divisiList[idx].nama;
+        const newName = fd.get('nama');
+        state.divisiList[idx] = {
+          ...state.divisiList[idx],
+          nama: newName,
+          bidang: fd.get('bidang'),
+          koordinator: fd.get('koordinator'),
+          makna: fd.get('makna'),
+          fokus: fd.get('fokusLines').split('\n').map(s => s.trim()).filter(Boolean),
+          proker: fd.get('prokerLines').split('\n').map(s => s.trim()).filter(Boolean)
+        };
+        if (oldName !== newName) {
+          state.anggotaList.forEach(a => { if (a.divisi === oldName) a.divisi = newName; });
+        }
+        saveDataToBrowser();
+        renderFooter();
+        renderCurrentPage();
+        showToast(`Data divisi "${newName}" berhasil diperbarui.`);
+      }
+    }
+
+    function startEditAnggota(id) {
+      state.editingAnggotaId = id;
+      renderCurrentPage();
+    }
+
+    function cancelEditAnggota() {
+      state.editingAnggotaId = null;
+      renderCurrentPage();
+    }
+
+    function handleSaveAnggota(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const payload = {
+        nama: fd.get('nama'),
+        nra: fd.get('nra'),
+        prodi: fd.get('prodi'),
+        angkatan: fd.get('angkatan'),
+        divisi: fd.get('divisi'),
+        jabatan: fd.get('jabatan')
+      };
+      if (state.editingAnggotaId) {
+        const idx = state.anggotaList.findIndex(a => a.id === state.editingAnggotaId);
+        if (idx !== -1) state.anggotaList[idx] = { ...state.anggotaList[idx], ...payload };
+        state.editingAnggotaId = null;
+        showToast(`Data anggota "${payload.nama}" berhasil diperbarui.`);
+      } else {
+        state.anggotaList.unshift({ id: Date.now(), ...payload });
+        showToast(`Anggota "${payload.nama}" berhasil ditambahkan.`);
+      }
+      saveDataToBrowser();
+      renderCurrentPage();
+    }
+
+    function deleteAnggota(id) {
+      state.anggotaList = state.anggotaList.filter(a => a.id !== id);
+      if (state.editingAnggotaId === id) state.editingAnggotaId = null;
+      saveDataToBrowser();
+      renderCurrentPage();
+      showToast('Data anggota telah dihapus.');
+    }
+
+    function startEditAktivitas(id) {
+      state.editingAktivitasId = id;
+      renderCurrentPage();
+    }
+
+    function cancelEditAktivitas() {
+      state.editingAktivitasId = null;
+      renderCurrentPage();
+    }
+
+    function handleSaveAktivitas(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const payload = {
+        judul: fd.get('judul'),
+        kategori: fd.get('kategori'),
+        penulis: fd.get('penulis'),
+        ringkasan: fd.get('ringkasan'),
+        isi: fd.get('isi')
+      };
+      if (state.editingAktivitasId) {
+        const idx = state.aktivitasList.findIndex(a => a.id === state.editingAktivitasId);
+        if (idx !== -1) state.aktivitasList[idx] = { ...state.aktivitasList[idx], ...payload };
+        state.editingAktivitasId = null;
+        showToast(`Publikasi "${payload.judul}" berhasil diperbarui.`);
+      } else {
+        state.aktivitasList.unshift({
+          id: Date.now(),
+          ...payload,
+          tanggal: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' }),
+          warnaTema: 'from-amber-800 via-orange-800 to-stone-900',
+          ikonVisual: 'feather'
+        });
+        showToast(`Publikasi "${payload.judul}" berhasil diterbitkan.`);
+      }
+      saveDataToBrowser();
+      renderCurrentPage();
+    }
+
+    function deleteAktivitas(id) {
+      state.aktivitasList = state.aktivitasList.filter(a => a.id !== id);
+      if (state.editingAktivitasId === id) state.editingAktivitasId = null;
+      saveDataToBrowser();
+      renderCurrentPage();
+      showToast('Publikasi telah dihapus.');
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY_ANGGOTA);
+      localStorage.removeItem(STORAGE_KEY_AKTIVITAS);
+      localStorage.removeItem(STORAGE_KEY_CONFIG);
+      localStorage.removeItem(STORAGE_KEY_PROFIL);
+      localStorage.removeItem(STORAGE_KEY_DIVISI);
+      state.siteConfig = { ...INITIAL_SITE_CONFIG };
+      state.profilData = JSON.parse(JSON.stringify(INITIAL_PROFIL_DATA));
+      state.divisiList = JSON.parse(JSON.stringify(INITIAL_DIVISI_DATA));
+      state.anggotaList = [...INITIAL_ANGGOTA];
+      state.aktivitasList = [...INITIAL_AKTIVITAS];
+      state.editingAnggotaId = null;
+      state.editingAktivitasId = null;
+      applySiteAppearance();
+      renderCurrentPage();
+      showToast('Seluruh redaksi, tampilan, dan data dikembalikan ke kondisi awal.');
+    }
+
+    // --- Penyimpanan & verifikasi kata sandi pengurus ---
+    function fallbackHash(str) {
+      // Cadangan bila Web Crypto tidak tersedia (mis. halaman dibuka tanpa HTTPS)
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+    }
+
+    async function hashPassword(password, salt, algo) {
+      const data = salt + ':' + password;
+      if (algo === 'sha256' && window.crypto && window.crypto.subtle) {
+        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(data));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      return fallbackHash(data);
+    }
+
+    async function verifyAdminPassword(password) {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY_PASSWORD)); } catch (err) { saved = null; }
+      if (!saved || !saved.hash) return password === DEFAULT_ADMIN_PASSWORD;
+      return (await hashPassword(password, saved.salt, saved.algo)) === saved.hash;
+    }
+
+    async function saveAdminPassword(password) {
+      const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      const algo = (window.crypto && window.crypto.subtle) ? 'sha256' : 'fallback';
+      const hash = await hashPassword(password, salt, algo);
+      localStorage.setItem(STORAGE_KEY_PASSWORD, JSON.stringify({ salt, algo, hash }));
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById('admin-password-input');
+      if (input && await verifyAdminPassword(input.value.trim())) {
+        state.isAdminLoggedIn = true;
+        sessionStorage.setItem(STORAGE_KEY_ADMIN, 'true');
+        renderCurrentPage();
+        showToast('Selamat datang di Portal Pengurus AKSARA FIP UNM.');
+      } else {
+        showToast('Kata sandi salah. Silakan coba lagi.');
+      }
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      if (!state.isAdminLoggedIn) return;
+      const current = document.getElementById('pw-current').value;
+      const next = document.getElementById('pw-new').value;
+      const confirmPw = document.getElementById('pw-confirm').value;
+
+      if (!(await verifyAdminPassword(current.trim()))) {
+        showToast('Kata sandi saat ini salah.');
+        return;
+      }
+      if (next.length < 8) {
+        showToast('Kata sandi baru minimal 8 karakter.');
+        return;
+      }
+      if (next !== confirmPw) {
+        showToast('Konfirmasi kata sandi baru tidak cocok.');
+        return;
+      }
+      if (next === current) {
+        showToast('Kata sandi baru harus berbeda dari yang lama.');
+        return;
+      }
+      await saveAdminPassword(next);
+      renderCurrentPage();
+      showToast('Kata sandi berhasil diganti. Gunakan kata sandi baru saat masuk berikutnya.');
+    }
+
+    function togglePasswordVisibility(show) {
+      ['pw-current', 'pw-new', 'pw-confirm'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.type = show ? 'text' : 'password';
+      });
+    }
+
+    function handleAdminLogout() {
+      state.isAdminLoggedIn = false;
+      sessionStorage.removeItem(STORAGE_KEY_ADMIN);
+      renderCurrentPage();
+      showToast('Anda telah keluar dari Portal Pengurus.');
+    }
+
+    function switchAdminTab(tabId) {
+      state.adminActiveTab = tabId;
+      renderCurrentPage();
+    }
+
+    // =========================================================================
+    // 10. MODAL BACA ARTIKEL / KARYA & NOTIFIKASI TOAST
+    // =========================================================================
+    function openAktivitasModal(id) {
+      const item = state.aktivitasList.find(a => a.id === id);
+      const modal = document.getElementById('detail-modal');
+      const content = document.getElementById('modal-content-body');
+      if (!item || !modal || !content) return;
+
+      content.innerHTML = `
+        <div class="p-6 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider">
+              ${item.kategori}
+            </span>
+            <span class="text-xs text-stone-500">${item.tanggal}</span>
+          </div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-aksara-dark leading-snug">${item.judul}</h2>
+          <p class="text-xs font-semibold text-aksara-orange">Oleh: ${item.penulis}</p>
+          <div class="pt-4 border-t border-stone-200 text-sm sm:text-base text-stone-700 leading-relaxed whitespace-pre-line font-sans">
+            ${item.isi}
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detail-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast-box');
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+
+      msgEl.textContent = message;
+      toast.classList.remove('hidden', 'translate-y-4', 'opacity-0');
+      toast.classList.add('flex');
+
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    // Inisialisasi saat halaman dimuat
+    window.onload = function () {
+      applySiteAppearance();
+      updateNavbarActiveState();
+      renderCurrentPage();
+    };
+  </script>
+</body>
+</html>
